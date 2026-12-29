@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
+import * as z from "zod";
 import { ZodError, type ZodType } from "zod";
 
 import { env } from "@/env";
@@ -18,6 +19,14 @@ export class HttpError extends Error {
 
 export const notFound = () => new HttpError(404, "Não encontrado.");
 export const badRequest = (message: string) => new HttpError(400, message);
+
+/** Valida um parâmetro de rota UUID; responde 404 para valores inválidos. */
+export function parseUuidParam(id: string): string {
+  if (!z.uuid().safeParse(id).success) {
+    throw notFound();
+  }
+  return id;
+}
 
 export function json<T>(data: T, init?: ResponseInit) {
   return NextResponse.json(data, init);

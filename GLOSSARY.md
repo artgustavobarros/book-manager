@@ -29,5 +29,23 @@ Fim de um empréstimo: o livro volta a Em casa e a sua Leitura não muda.
 _Avoid_: Retorno, receber de volta
 
 **Doado**:
-Situação do livro que deixou o acervo de vez; ele continua registrado com a sua Leitura.
+Situação do livro que deixou o acervo de vez; ele continua registrado com a sua **Leitura**.
 _Avoid_: Removido, excluído
+
+**Lixeira**:
+Local temporário para livros removidos do acervo; ficam fora da Estante, do Painel, da estante pública e da meta por até 90 dias, podendo ser restaurados antes da exclusão definitiva.
+_Avoid_: Deletado, arquivado, Doado
+
+## Acesso por agentes
+
+**Agente conectado**:
+Assistente externo autorizado pela pessoa a consultar ou alterar o acervo em seu nome.
+_Avoid_: Bot, integração, cliente OAuth
+
+**Permissão**:
+Nível de acesso concedido a um **Agente conectado**: **Somente leitura** ou **Leitura e escrita**.
+_Avoid_: Escopo, role, privilégio
+
+**Chave de agente**:
+Credencial criada pela pessoa em Configurações para conectar um **Agente conectado** com uma **Permissão** definida e validade opcional.
+_Avoid_: API key, token, segredo

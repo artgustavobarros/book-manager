@@ -366,7 +366,8 @@ test.describe("acervo", () => {
     await expect(page).toHaveURL(/leitura=lido/);
     await page.getByRole("button", { name: /^Emprestados/ }).click();
     await expect(page).toHaveURL(/leitura=lido&situacao=emprestado/);
-    await page.getByRole("button", { name: /^Todas/ }).click();
+    // Clicar no badge marcado desmarca o filtro (sem chip "Todas").
+    await page.getByRole("button", { name: /^Emprestados/ }).click();
     await expect(page).not.toHaveURL(/situacao=/);
     await page.getByRole("button", { name: /Ordenar/ }).click();
     await page.getByRole("button", { name: "Maiores" }).click();

@@ -8,6 +8,7 @@ import {
   count,
   eq,
   isNotNull,
+  isNull,
   like,
   max,
   ne,
@@ -176,7 +177,11 @@ export async function listPublicShelfSlugs(db: DB): Promise<string[]> {
 }
 
 const notDonated = (ownerId: string) =>
-  and(eq(books.userId, ownerId), ne(books.situation, "doado"));
+  and(
+    eq(books.userId, ownerId),
+    ne(books.situation, "doado"),
+    isNull(books.deletedAt)
+  );
 
 /** Livros visíveis a visitantes: só os campos públicos (nunca a Situação) e sem os doados. */
 export async function listPublicBooks(

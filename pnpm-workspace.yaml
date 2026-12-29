@@ -7,15 +7,18 @@ allowBuilds:
 # Ultracite offers other lint providers as optional peers; install only the selected Biome provider.
 autoInstallPeers: false
 overrides:
+  cross-spawn@>=7.0.0 <7.1.1: '>=7.1.1'
   source-map-js@>=1.0.0 <1.2.2: '>=1.2.2'
-  vite@>=8.3.0 <=8.3.2: '>=8.3.3'
+  vite@>=8.3.0 <8.3.7: '>=8.3.7'
   zod@>=4.0.0 <4.6.6: '>=4.6.6'
 minimumReleaseAgeExclude:
-  - '@better-auth/core@1.7.15'
-  - '@better-auth/drizzle-adapter@1.7.15'
-  - '@better-auth/kysely-adapter@1.7.15'
-  - '@better-auth/memory-adapter@1.7.15'
-  - '@better-auth/mongo-adapter@1.7.15'
-  - '@better-auth/prisma-adapter@1.7.15'
-  - '@better-auth/telemetry@1.7.15'
-  - better-auth@1.7.15
+  - '@better-auth/core@1.7.17'
+  - '@better-auth/drizzle-adapter@1.7.17'
+  - '@better-auth/kysely-adapter@1.7.17'
+  - '@better-auth/memory-adapter@1.7.17'
+  - '@better-auth/mongo-adapter@1.7.17'
+  - '@better-auth/prisma-adapter@1.7.17'
+  - '@better-auth/telemetry@1.7.17'
+  - better-auth@1.7.17
+  - cross-spawn@7.1.1
+  - vite@8.3.7

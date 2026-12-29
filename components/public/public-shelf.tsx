@@ -48,10 +48,8 @@ interface GenreOption {
   value: string;
 }
 
-const READING_OPTIONS: readonly (readonly [PublicReading | "", string])[] = [
-  ["", "Todos"],
-  ...PUBLIC_READINGS.map((k) => [k, READING_TAB[k]] as const),
-];
+const READING_OPTIONS: readonly (readonly [PublicReading, string])[] =
+  PUBLIC_READINGS.map((k) => [k, READING_TAB[k]] as const);
 
 const outline =
   "h-11 whitespace-nowrap rounded-lg border border-line2 bg-card px-4 font-semibold text-ink text-sm transition-[border-color] duration-150 hover:border-ink";
@@ -292,7 +290,7 @@ export function PublicShelf({
             className="flex-wrap rounded-lg p-1"
             itemClassName="h-8 rounded-md px-3 text-sm whitespace-nowrap"
             label="Leitura"
-            onChange={(k) => change(() => setReading(k))}
+            onChange={(k) => change(() => setReading(reading === k ? "" : k))}
             options={READING_OPTIONS}
             value={reading}
           />

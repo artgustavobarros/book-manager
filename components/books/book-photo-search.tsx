@@ -18,6 +18,7 @@ import {
 } from "@/components/books/book-confirm-modal";
 import { Button } from "@/components/ui/button";
 import { Modal, ModalClose } from "@/components/ui/dialog";
+import { ActionTooltip } from "@/components/ui/tooltip";
 import { useBookScanner } from "@/hooks/use-book-scanner";
 import { api } from "@/lib/client/api";
 import {
@@ -339,33 +340,36 @@ export function BookPhotoSearch({
 
   return (
     <>
-      <Button
-        aria-label={wideTrigger ? undefined : "Escanear livro"}
-        className={cn(
-          "shrink-0 rounded-lg px-3.5 text-sm",
-          wideTrigger
-            ? "h-11 w-full"
-            : "h-10 max-[640px]:col-span-full max-[640px]:h-11 max-[640px]:w-full"
-        )}
-        disabled={disabled || busy}
-        onClick={openScanner}
-        ref={triggerRef}
-        size="none"
-        title="Escanear capa, lombada ou código de barras"
-        variant={triggerVariant}
-      >
-        <ScanLineIcon aria-hidden="true" className="size-4 shrink-0" />
-        {wideTrigger ? (
-          <span>Escanear capa ou lombada</span>
-        ) : (
-          <>
-            <span className="max-[640px]:hidden">Escanear</span>
-            <span className="hidden max-[640px]:inline">
-              Escanear capa ou lombada
-            </span>
-          </>
-        )}
-      </Button>
+      <ActionTooltip label="Escanear capa, lombada ou código de barras">
+        <span className="inline-flex shrink-0 max-[640px]:col-span-full">
+          <Button
+            aria-label={wideTrigger ? undefined : "Escanear livro"}
+            className={cn(
+              "shrink-0 rounded-lg px-3.5 text-sm",
+              wideTrigger
+                ? "h-11 w-full"
+                : "h-10 max-[640px]:h-11 max-[640px]:w-full"
+            )}
+            disabled={disabled || busy}
+            onClick={openScanner}
+            ref={triggerRef}
+            size="none"
+            variant={triggerVariant}
+          >
+            <ScanLineIcon aria-hidden="true" className="size-4 shrink-0" />
+            {wideTrigger ? (
+              <span>Escanear capa ou lombada</span>
+            ) : (
+              <>
+                <span className="max-[640px]:hidden">Escanear</span>
+                <span className="hidden max-[640px]:inline">
+                  Escanear capa ou lombada
+                </span>
+              </>
+            )}
+          </Button>
+        </span>
+      </ActionTooltip>
 
       <input
         accept="image/jpeg,image/png,image/webp"

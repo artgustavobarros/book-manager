@@ -3,6 +3,7 @@
 import { PencilIcon, Trash2Icon } from "lucide-react";
 
 import { useApp } from "@/components/app/app-provider";
+import { ActionTooltip } from "@/components/ui/tooltip";
 import { fmtDate } from "@/lib/domain/text";
 import type { Book } from "@/lib/domain/types";
 
@@ -68,17 +69,18 @@ export function BookRow({
       {/* Título e autor têm alvo de toque de 24px (padding com margem negativa, sem
           mexer no layout): o título cresce para cima e o autor, mais para baixo (no celular, o selo de
           emprestado fica logo acima). */}
-      <button
-        className="-mt-0.5 -mb-1 truncate border-0 bg-transparent px-0 pt-0.5 pb-1 text-left text-ink text-sm hover:text-acc hover:underline max-[640px]:col-span-2 max-[640px]:col-start-2 max-[640px]:row-start-2"
-        onClick={(e) => {
-          e.stopPropagation();
-          onAuthor(author);
-        }}
-        title="Ver todos os livros deste autor"
-        type="button"
-      >
-        {author}
-      </button>
+      <ActionTooltip label="Ver todos os livros deste autor">
+        <button
+          className="-mt-0.5 -mb-1 truncate border-0 bg-transparent px-0 pt-0.5 pb-1 text-left text-ink text-sm hover:text-acc hover:underline max-[640px]:col-span-2 max-[640px]:col-start-2 max-[640px]:row-start-2"
+          onClick={(e) => {
+            e.stopPropagation();
+            onAuthor(author);
+          }}
+          type="button"
+        >
+          {author}
+        </button>
+      </ActionTooltip>
       <span className="truncate text-mute max-lg:hidden">
         {b.publisher || "—"}
       </span>
@@ -99,42 +101,45 @@ export function BookRow({
         value={b.reading}
       />
       <span className="flex justify-end gap-1 max-[640px]:col-start-3 max-[640px]:row-start-3">
-        <button
-          aria-label={readingLabel}
-          className="flex size-7 items-center justify-center rounded-md border border-line2 bg-card text-ink hover:border-ink max-[640px]:size-9"
-          onClick={(e) => {
-            e.stopPropagation();
-            app.cycleReading(b);
-          }}
-          title={readingLabel}
-          type="button"
-        >
-          <ReadingActionIcon className="size-3.5" reading={b.reading} />
-        </button>
-        <button
-          aria-label="Editar"
-          className="flex size-7 items-center justify-center rounded-md border border-line2 bg-card text-ink hover:border-ink max-[640px]:size-9"
-          onClick={(e) => {
-            e.stopPropagation();
-            app.openEdit(b.id);
-          }}
-          title="Editar"
-          type="button"
-        >
-          <PencilIcon aria-hidden="true" className="size-3.5" />
-        </button>
-        <button
-          aria-label="Excluir"
-          className="flex size-7 items-center justify-center rounded-md border border-line2 bg-card text-acc hover:border-acc max-[640px]:size-9"
-          onClick={(e) => {
-            e.stopPropagation();
-            onDelete(b);
-          }}
-          title="Excluir"
-          type="button"
-        >
-          <Trash2Icon aria-hidden="true" className="size-3.5" />
-        </button>
+        <ActionTooltip label={readingLabel}>
+          <button
+            aria-label={readingLabel}
+            className="flex size-7 items-center justify-center rounded-md border border-line2 bg-card text-ink hover:border-ink max-[640px]:size-9"
+            onClick={(e) => {
+              e.stopPropagation();
+              app.cycleReading(b);
+            }}
+            type="button"
+          >
+            <ReadingActionIcon className="size-3.5" reading={b.reading} />
+          </button>
+        </ActionTooltip>
+        <ActionTooltip label="Editar">
+          <button
+            aria-label="Editar"
+            className="flex size-7 items-center justify-center rounded-md border border-line2 bg-card text-ink hover:border-ink max-[640px]:size-9"
+            onClick={(e) => {
+              e.stopPropagation();
+              app.openEdit(b.id);
+            }}
+            type="button"
+          >
+            <PencilIcon aria-hidden="true" className="size-3.5" />
+          </button>
+        </ActionTooltip>
+        <ActionTooltip label="Excluir">
+          <button
+            aria-label="Excluir"
+            className="flex size-7 items-center justify-center rounded-md border border-line2 bg-card text-acc hover:border-acc max-[640px]:size-9"
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete(b);
+            }}
+            type="button"
+          >
+            <Trash2Icon aria-hidden="true" className="size-3.5" />
+          </button>
+        </ActionTooltip>
       </span>
     </div>
   );
