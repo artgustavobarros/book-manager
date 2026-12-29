@@ -126,7 +126,12 @@ export function buildOpenApiSpec(origin: string) {
             borrower: { type: ["string", "null"] },
             yearRead: { type: ["integer", "null"] },
             notes: { type: ["string", "null"] },
-            coverUrl: { type: ["string", "null"], format: "uri" },
+            coverUrl: {
+              type: ["string", "null"],
+              format: "uri",
+              description:
+                "URL opcional da capa. Quando omitida, a API busca automaticamente nos catálogos públicos (Apple Books, Google Livros e Open Library) e devolve a capa encontrada no livro criado.",
+            },
             favorite: { type: "boolean", default: false },
           },
         },

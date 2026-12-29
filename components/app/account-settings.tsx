@@ -581,8 +581,7 @@ const sections = [
   {
     id: "agentes",
     title: "Agentes",
-    description:
-      "Conecte o Meta Muse ou outros agentes ao seu acervo e acompanhe o histórico.",
+    description: "Conecte agentes ao seu acervo e acompanhe o histórico.",
     icon: Bot,
   },
   {

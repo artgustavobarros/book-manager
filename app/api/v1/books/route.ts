@@ -6,6 +6,7 @@ import { norm } from "@/lib/domain/text";
 import type { Book } from "@/lib/domain/types";
 import { recordAgentAudit } from "@/lib/services/agent-audit";
 import { createBook, listBooks, listTrashBooks } from "@/lib/services/books";
+import { findBookCover } from "@/lib/services/cover-lookup";
 import { agentBookQuerySchema } from "@/lib/validation/agent";
 import { bookCreateSchema } from "@/lib/validation/book";
 
@@ -80,6 +81,16 @@ export const POST = withAgentAuth(
   async ({ request, userId, agent }) => {
     const input = await parseBody(request, bookCreateSchema);
     const { id, ...fields } = input;
+    if (!fields.coverUrl) {
+      const autoCover = await findBookCover({
+        title: fields.title,
+        author: fields.author ?? null,
+      });
+      if (autoCover) {
+        fields.coverUrl = autoCover;
+        fields.coverCheckedAt = new Date().toISOString();
+      }
+    }
     const book = await createBook(db, userId, fields, id);
     if (!book) {
       throw new HttpError(409, "Não foi possível registrar este livro.");

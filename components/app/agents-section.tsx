@@ -12,7 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { ConfirmDialog } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,12 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FieldLabel } from "@/components/ui/text-field";
-import { ActionTooltip } from "@/components/ui/tooltip";
+import {
+  ActionTooltip,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useSingleFlight } from "@/hooks/use-single-flight";
 import { api } from "@/lib/client/api";
 import { copyText } from "@/lib/client/clipboard";
@@ -107,9 +112,18 @@ export function AgentsSection() {
   );
   const [copiedKey, setCopiedKey] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [copiedInline, setCopiedInline] = useState(false);
+  const [inlineTooltipHover, setInlineTooltipHover] = useState(false);
+  const inlineTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setOrigin(window.location.origin);
+    return () => {
+      if (inlineTimerRef.current) {
+        clearTimeout(inlineTimerRef.current);
+      }
+    };
   }, []);
 
   const keysQuery = useQuery({
@@ -120,7 +134,7 @@ export function AgentsSection() {
   const openApiUrl = origin
     ? `${origin}/api/v1/openapi.json`
     : "/api/v1/openapi.json";
-  const musePrompt = `Cria um conector para minha Bodega Literária usando a documentação OpenAPI em ${openApiUrl}`;
+  const agentPrompt = `Cria um conector para minha Bodega Literária usando a documentação OpenAPI em ${openApiUrl}`;
 
   const keys = keysQuery.data?.keys ?? [];
   const emailVerified = keysQuery.data?.emailVerified ?? false;
@@ -132,7 +146,7 @@ export function AgentsSection() {
     event.preventDefault();
     const trimmed = name.trim();
     if (!trimmed) {
-      setFormError("Informe o nome do agente (ex.: Meu Muse).");
+      setFormError("Informe o nome do agente (ex.: Meu agente).");
       return;
     }
     setFormError("");
@@ -182,27 +196,114 @@ export function AgentsSection() {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Bloco 1: Conectar ao Meta Muse */}
-      <section className="flex flex-col gap-3 rounded-xl border border-line bg-bg p-4">
-        <div className="flex flex-col gap-1">
-          <h3 className="font-semibold text-base">
-            Conectar ao Meta Muse (ou outro agente)
-          </h3>
-          <p className="text-mute text-sm leading-normal">
-            Crie uma Chave de agente abaixo e cole esta instrução no Muse.
-            Quando ele pedir a credencial, informe a chave apenas no campo
-            seguro do agente.
-          </p>
+      {/* Bloco 1: Conectar Agente */}
+      <section className="flex flex-col gap-3.5 rounded-xl border border-line bg-bg p-4">
+        <div className="flex flex-col gap-2.5">
+          <h3 className="font-semibold text-base text-ink">Conectar Agente</h3>
+          <ol className="flex flex-col gap-2 text-ink text-sm leading-5">
+            <li className="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className="flex size-5 shrink-0 items-center justify-center rounded-full bg-soft font-semibold text-acc text-xs leading-none"
+              >
+                1
+              </span>
+              <span>
+                <strong className="font-semibold text-ink">Passo 1:</strong>{" "}
+                Cole as{" "}
+                <Tooltip
+                  onOpenChange={(next) => {
+                    if (!copiedInline) {
+                      setInlineTooltipHover(next);
+                    }
+                  }}
+                  open={copiedInline || inlineTooltipHover}
+                >
+                  <TooltipTrigger asChild>
+                    <button
+                      className="cursor-pointer font-semibold text-acc underline decoration-acc/60 underline-offset-2 transition-colors hover:decoration-acc focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-acc"
+                      onClick={async () => {
+                        if (await copyText(agentPrompt)) {
+                          setCopiedInline(true);
+                          if (inlineTimerRef.current) {
+                            clearTimeout(inlineTimerRef.current);
+                          }
+                          inlineTimerRef.current = setTimeout(() => {
+                            setCopiedInline(false);
+                            setInlineTooltipHover(false);
+                          }, 2000);
+                        }
+                      }}
+                      type="button"
+                    >
+                      instruções
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent side="top">
+                    {copiedInline
+                      ? "Instruções copiadas!"
+                      : "Copiar instruções"}
+                  </TooltipContent>
+                </Tooltip>{" "}
+                abaixo, no seu agente.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className="flex size-5 shrink-0 items-center justify-center rounded-full bg-soft font-semibold text-acc text-xs leading-none"
+              >
+                2
+              </span>
+              <span>
+                <strong className="font-semibold text-ink">Passo 2:</strong>{" "}
+                Gere as{" "}
+                <ActionTooltip label="Ir para o campo Nome do agente">
+                  <button
+                    className="cursor-pointer font-semibold text-acc underline decoration-acc/60 underline-offset-2 transition-colors hover:decoration-acc focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-acc"
+                    onClick={() => {
+                      const input = nameInputRef.current;
+                      if (!input) {
+                        return;
+                      }
+                      input.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center",
+                      });
+                      input.focus({ preventScroll: true });
+                    }}
+                    type="button"
+                  >
+                    credenciais
+                  </button>
+                </ActionTooltip>{" "}
+                no campo abaixo.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className="flex size-5 shrink-0 items-center justify-center rounded-full bg-soft font-semibold text-acc text-xs leading-none"
+              >
+                3
+              </span>
+              <span>
+                <strong className="font-semibold text-ink">Passo 3:</strong>{" "}
+                Quando ele pedir as credenciais, informe a chave apenas no campo
+                seguro do agente.
+              </span>
+            </li>
+          </ol>
         </div>
         <div className="rounded-lg border border-line bg-card p-3 font-mono text-ink text-xs leading-relaxed">
-          {musePrompt}
+          {agentPrompt}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button
             onClick={async () => {
-              if (await copyText(musePrompt)) {
+              if (await copyText(agentPrompt)) {
                 setCopiedPrompt(true);
-                toast("Instrução copiada");
+                toast("Instruções copiadas");
                 setTimeout(() => setCopiedPrompt(false), 2000);
               }
             }}
@@ -215,7 +316,7 @@ export function AgentsSection() {
             ) : (
               <Copy aria-hidden="true" className="size-4" />
             )}
-            {copiedPrompt ? "Copiado" : "Copiar instrução"}
+            {copiedPrompt ? "Copiado" : "Copiar instruções"}
           </Button>
         </div>
       </section>
@@ -223,7 +324,7 @@ export function AgentsSection() {
       {/* Bloco 2: Criar Chave de agente */}
       <section className="flex flex-col gap-3 border-line border-t pt-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="font-semibold text-base">Adicionar agente</h3>
+          <h3 className="font-semibold text-base">Gerar Chave</h3>
           <span className="text-mute text-xs">
             {activeCount} de {maxActiveKeys} chaves ativas
           </span>
@@ -245,7 +346,8 @@ export function AgentsSection() {
                       setFormError("");
                     }
                   }}
-                  placeholder="Ex.: Meu Muse"
+                  placeholder="Ex.: Meu agente"
+                  ref={nameInputRef}
                   type="text"
                   value={name}
                 />
@@ -316,7 +418,7 @@ export function AgentsSection() {
                 variant="primary"
               >
                 <Plus aria-hidden="true" className="size-4" />
-                {creating ? "Criando…" : "Criar Chave de agente"}
+                {creating ? "Criando…" : "Criar Chave de Acesso"}
               </Button>
               {activeCount >= maxActiveKeys ? (
                 <span className="text-mute text-xs">
