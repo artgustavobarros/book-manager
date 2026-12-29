@@ -11,6 +11,7 @@ import Image from "next/image";
 
 import { useApp } from "@/components/app/app-provider";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ActionTooltip } from "@/components/ui/tooltip";
 import { useCoverImage } from "@/hooks/use-cover-image";
 import { coverColors, coverSrc } from "@/lib/domain/cover";
 import type { Book } from "@/lib/domain/types";
@@ -105,26 +106,26 @@ export function BookCard({
         {/* Ações no hover; até 640px (toque, sem hover) ficam sempre visíveis. */}
         <div className="pointer-events-none absolute top-2 right-2 z-[2] flex translate-x-[10px] flex-col gap-2 opacity-0 transition-[opacity,transform] duration-200 ease-[ease] group-focus-within:pointer-events-auto group-focus-within:translate-x-0 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:translate-x-0 group-hover:opacity-100 max-[641px]:pointer-events-auto max-[641px]:translate-x-0 max-[641px]:opacity-100">
           {actions.map(([Icon, label, fn, on]) => (
-            <button
-              aria-label={label}
-              className={cn(
-                "flex size-9 items-center justify-center rounded-full border-0 text-base leading-none shadow-[0_2px_8px_rgba(27,26,23,.2)] transition-[background-color,color] duration-150 active:scale-[.86] max-[641px]:size-11",
-                on ? "bg-acc text-onacc" : "bg-card text-ink"
-              )}
-              key={label}
-              onClick={(e) => {
-                e.stopPropagation();
-                fn();
-              }}
-              title={label}
-              type="button"
-            >
-              <Icon
-                aria-hidden="true"
-                className="size-4"
-                fill={on && Icon === HeartIcon ? "currentColor" : "none"}
-              />
-            </button>
+            <ActionTooltip key={label} label={label} side="left">
+              <button
+                aria-label={label}
+                className={cn(
+                  "flex size-9 items-center justify-center rounded-full border-0 text-base leading-none shadow-[0_2px_8px_rgba(27,26,23,.2)] transition-[background-color,color] duration-150 active:scale-[.86] max-[641px]:size-11",
+                  on ? "bg-acc text-onacc" : "bg-card text-ink"
+                )}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  fn();
+                }}
+                type="button"
+              >
+                <Icon
+                  aria-hidden="true"
+                  className="size-4"
+                  fill={on && Icon === HeartIcon ? "currentColor" : "none"}
+                />
+              </button>
+            </ActionTooltip>
           ))}
         </div>
       </div>
@@ -145,17 +146,18 @@ export function BookCard({
         >
           {b.title}
         </button>
-        <button
-          className="-mt-1 -mb-[5px] max-w-full cursor-pointer self-start break-words border-0 bg-transparent px-0 pt-1 pb-[5px] text-left text-mute text-xs hover:text-acc hover:underline"
-          onClick={(e) => {
-            e.stopPropagation();
-            onAuthor(author);
-          }}
-          title="Ver todos os livros deste autor"
-          type="button"
-        >
-          {author}
-        </button>
+        <ActionTooltip label="Ver todos os livros deste autor">
+          <button
+            className="-mt-1 -mb-[5px] max-w-full cursor-pointer self-start break-words border-0 bg-transparent px-0 pt-1 pb-[5px] text-left text-mute text-xs hover:text-acc hover:underline"
+            onClick={(e) => {
+              e.stopPropagation();
+              onAuthor(author);
+            }}
+            type="button"
+          >
+            {author}
+          </button>
+        </ActionTooltip>
         <span className="truncate text-mute text-xs">
           {[b.publisher, b.nationality, b.genre].filter(Boolean).join(" · ")}
         </span>

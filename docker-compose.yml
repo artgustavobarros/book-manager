@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: bodega-literaria-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bodega}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bodega}
+      POSTGRES_DB: ${POSTGRES_DB:-bodega_literaria}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - bodega_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bodega} -d ${POSTGRES_DB:-bodega_literaria}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  bodega_pgdata:

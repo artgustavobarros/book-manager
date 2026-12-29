@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { BrandMark, BrandWordmark } from "@/components/brand/brand-mark";
 import { ThemeToggle } from "@/components/brand/theme-toggle";
+import { ActionTooltip } from "@/components/ui/tooltip";
 import { useBooks } from "@/hooks/use-books";
 import { type HeaderSearch, useHeaderSearch } from "@/hooks/use-header-search";
 import { readyToRead } from "@/lib/domain/surprise";
@@ -98,23 +99,24 @@ function AccountButton({ className }: { className?: string }) {
   const app = useApp();
   const pathname = usePathname();
   return (
-    <Link
-      aria-current={pathname === "/configuracoes" ? "page" : undefined}
-      className={cn(
-        "flex size-10 flex-none items-center justify-center rounded-full border-0 p-0 font-bold text-sm tracking-[.025em] transition-transform duration-100 active:scale-95",
-        className
-      )}
-      href="/configuracoes"
-      title="Configurações"
-    >
-      {/* Nome em texto oculto, não aria-label: as iniciais visíveis não fazem parte do nome. */}
-      <span className="sr-only">Configurações</span>
-      <Avatar
-        className="size-full"
-        image={app.user.image}
-        initials={app.initials}
-      />
-    </Link>
+    <ActionTooltip label="Configurações">
+      <Link
+        aria-current={pathname === "/configuracoes" ? "page" : undefined}
+        className={cn(
+          "flex size-10 flex-none items-center justify-center rounded-full border-0 p-0 font-bold text-sm tracking-[.025em] transition-transform duration-100 active:scale-95",
+          className
+        )}
+        href="/configuracoes"
+      >
+        {/* Nome em texto oculto, não aria-label: as iniciais visíveis não fazem parte do nome. */}
+        <span className="sr-only">Configurações</span>
+        <Avatar
+          className="size-full"
+          image={app.user.image}
+          initials={app.initials}
+        />
+      </Link>
+    </ActionTooltip>
   );
 }
 
@@ -122,18 +124,19 @@ function AccountButton({ className }: { className?: string }) {
 function ShareButton({ className }: { className?: string }) {
   const app = useApp();
   return (
-    <button
-      aria-label="Compartilhar estante"
-      className={cn(
-        "flex size-10 flex-none items-center justify-center rounded-lg border border-line2 bg-card text-ink transition-[border-color] duration-150 hover:border-ink focus-visible:shadow-[0_0_0_3px_rgba(127,120,110,.35)] focus-visible:outline-none",
-        className
-      )}
-      onClick={() => app.openShare()}
-      title="Compartilhar estante"
-      type="button"
-    >
-      <Share2Icon aria-hidden="true" className="size-4" />
-    </button>
+    <ActionTooltip label="Compartilhar estante">
+      <button
+        aria-label="Compartilhar estante"
+        className={cn(
+          "flex size-10 flex-none items-center justify-center rounded-lg border border-line2 bg-card text-ink transition-[border-color] duration-150 hover:border-ink focus-visible:shadow-[0_0_0_3px_rgba(127,120,110,.35)] focus-visible:outline-none",
+          className
+        )}
+        onClick={() => app.openShare()}
+        type="button"
+      >
+        <Share2Icon aria-hidden="true" className="size-4" />
+      </button>
+    </ActionTooltip>
   );
 }
 
@@ -173,14 +176,17 @@ function WideHeader({ search }: { search: HeaderSearch }) {
             Me surpreenda
           </button>
         ) : (
-          <button
-            className="h-10 cursor-not-allowed whitespace-nowrap rounded-lg border border-line2 bg-transparent px-4 font-semibold text-mute text-sm opacity-60"
-            disabled
-            title="Nenhum livro não lido para sortear"
-            type="button"
-          >
-            Me surpreenda
-          </button>
+          <ActionTooltip label="Nenhum livro não lido para sortear">
+            <span className="inline-flex">
+              <button
+                className="h-10 cursor-not-allowed whitespace-nowrap rounded-lg border border-line2 bg-transparent px-4 font-semibold text-mute text-sm opacity-60"
+                disabled
+                type="button"
+              >
+                Me surpreenda
+              </button>
+            </span>
+          </ActionTooltip>
         )}
         <button
           className="h-10 whitespace-nowrap rounded-lg border-0 bg-acc px-4 font-semibold text-onacc text-sm transition-[background-color,transform] duration-200 hover:bg-acc2 active:scale-[.97]"
@@ -218,27 +224,28 @@ function NarrowHeader({ search }: { search: HeaderSearch }) {
       <div className="flex flex-col gap-3 px-4 py-3">
         <div className="flex items-center gap-2">
           <Brand className="min-w-0 flex-1" />
-          <button
-            aria-expanded={shown}
-            aria-label={shown ? "Recolher busca" : "Abrir busca"}
-            className={cn(
-              "flex size-11 flex-none items-center justify-center rounded-lg border bg-card text-ink transition-[border-color] duration-150",
-              shown ? "border-ink" : "border-line2"
-            )}
-            onClick={() => {
-              if (!shown) {
-                return setOpen(true);
-              }
-              setOpen(false);
-            }}
-            title={shown ? "Recolher busca" : "Abrir busca"}
-            type="button"
-          >
-            <span aria-hidden="true" className="relative block size-4">
-              <span className="absolute top-0 left-0 size-[11px] rounded-full border-2 border-current" />
-              <span className="absolute top-[9px] left-[11px] h-[7px] w-0.5 -rotate-45 rounded-[1px] bg-current" />
-            </span>
-          </button>
+          <ActionTooltip label={shown ? "Recolher busca" : "Abrir busca"}>
+            <button
+              aria-expanded={shown}
+              aria-label={shown ? "Recolher busca" : "Abrir busca"}
+              className={cn(
+                "flex size-11 flex-none items-center justify-center rounded-lg border bg-card text-ink transition-[border-color] duration-150",
+                shown ? "border-ink" : "border-line2"
+              )}
+              onClick={() => {
+                if (!shown) {
+                  return setOpen(true);
+                }
+                setOpen(false);
+              }}
+              type="button"
+            >
+              <span aria-hidden="true" className="relative block size-4">
+                <span className="absolute top-0 left-0 size-[11px] rounded-full border-2 border-current" />
+                <span className="absolute top-[9px] left-[11px] h-[7px] w-0.5 -rotate-45 rounded-[1px] bg-current" />
+              </span>
+            </button>
+          </ActionTooltip>
           <ShareButton className="size-11" />
           <ThemeToggle className="size-11 flex-none" initial={app.theme} />
           <AccountButton className="size-11" />
@@ -260,18 +267,19 @@ function NarrowHeader({ search }: { search: HeaderSearch }) {
               value={search.query}
             />
             {search.query ? (
-              <button
-                aria-label="Limpar busca"
-                className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-mute transition-[color] duration-200 hover:text-acc focus-visible:text-acc"
-                onClick={() => {
-                  search.clear();
-                  inputRef.current?.focus();
-                }}
-                title="Limpar busca"
-                type="button"
-              >
-                <XIcon aria-hidden="true" className="size-4" />
-              </button>
+              <ActionTooltip label="Limpar busca">
+                <button
+                  aria-label="Limpar busca"
+                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-mute transition-[color] duration-200 hover:text-acc focus-visible:text-acc"
+                  onClick={() => {
+                    search.clear();
+                    inputRef.current?.focus();
+                  }}
+                  type="button"
+                >
+                  <XIcon aria-hidden="true" className="size-4" />
+                </button>
+              </ActionTooltip>
             ) : null}
           </div>
         ) : null}

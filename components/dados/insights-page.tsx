@@ -14,6 +14,7 @@ import {
   useCarousel,
 } from "@/components/ui/carousel";
 import { Segmented } from "@/components/ui/segmented";
+import { ActionTooltip } from "@/components/ui/tooltip";
 import { useBackup } from "@/hooks/use-backup";
 import { useBooks } from "@/hooks/use-books";
 import { useShelfState } from "@/hooks/use-shelf-state";
@@ -108,15 +109,15 @@ function ReadingYearChart({
   return columns.length ? (
     <div className={yearPlot}>
       {columns.map((column, index) => (
-        <button
-          className={cn(yearColumn, "border-0 bg-transparent p-0 text-ink")}
-          key={column.year}
-          onClick={() => onSelect(column.year)}
-          title={column.sub}
-          type="button"
-        >
-          <YearBar {...column} index={index} />
-        </button>
+        <ActionTooltip key={column.year} label={column.sub}>
+          <button
+            className={cn(yearColumn, "border-0 bg-transparent p-0 text-ink")}
+            onClick={() => onSelect(column.year)}
+            type="button"
+          >
+            <YearBar {...column} index={index} />
+          </button>
+        </ActionTooltip>
       ))}
     </div>
   ) : (

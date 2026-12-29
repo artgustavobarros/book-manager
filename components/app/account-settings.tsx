@@ -6,9 +6,11 @@ import { useIsMutating } from "@tanstack/react-query";
 import { cn } from "cn";
 import {
   ArrowLeft,
+  Bot,
   Database,
   KeyRound,
   ShieldCheck,
+  Trash2,
   UserRound,
 } from "lucide-react";
 import Link from "next/link";
@@ -33,11 +35,13 @@ import {
   profileSchema,
 } from "@/lib/validation/auth";
 
+import { AgentsSection } from "./agents-section";
 import { useApp } from "./app-provider";
 import { PageMain } from "./app-shell";
 import { Avatar } from "./avatar";
 import { SheetExportSection } from "./sheet-export-section";
 import { toast } from "./toast";
+import { TrashSection } from "./trash-section";
 
 const input =
   "h-10 rounded-lg border border-line2 bg-card px-3 text-sm text-ink outline-none placeholder:text-[light-dark(#757575,#a9a9a9)] focus:border-ink aria-invalid:border-acc";
@@ -575,6 +579,20 @@ const sections = [
     icon: Database,
   },
   {
+    id: "agentes",
+    title: "Agentes",
+    description:
+      "Conecte o Meta Muse ou outros agentes ao seu acervo e acompanhe o histórico.",
+    icon: Bot,
+  },
+  {
+    id: "lixeira",
+    title: "Lixeira",
+    description:
+      "Livros removidos ficam guardados por 90 dias antes da exclusão definitiva.",
+    icon: Trash2,
+  },
+  {
     id: "conta",
     title: "Gerenciar conta",
     description: "Encerre a sessão ou exclua sua conta.",
@@ -627,6 +645,8 @@ export function AccountSettings({
         </div>
       </>
     ),
+    agentes: <AgentsSection />,
+    lixeira: <TrashSection />,
     conta: (
       <>
         <SessionSection />

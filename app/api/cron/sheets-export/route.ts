@@ -3,6 +3,7 @@ import { env } from "@/env";
 import { json } from "@/lib/api";
 import { db } from "@/lib/db";
 import { sheetWeekKey } from "@/lib/domain/weekly-sheets";
+import { purgeExpiredTrash } from "@/lib/services/books";
 import {
   activateSheetExport,
   dueSheetExportUsers,
@@ -28,6 +29,7 @@ export async function GET(request: Request) {
     return json({ error: "Não autorizado." }, { status: 401 });
   }
   const now = new Date();
+  const purgedTrash = await purgeExpiredTrash(db, now);
   const weekKey = sheetWeekKey(now);
   const deadline = Date.now() + DEADLINE_MS;
   let cursor = "";
@@ -61,7 +63,7 @@ export async function GET(request: Request) {
     }
   }
   return json(
-    { weekKey, processed, succeeded },
+    { weekKey, processed, succeeded, purgedTrash },
     {
       headers: { "Cache-Control": "no-store" },
     }

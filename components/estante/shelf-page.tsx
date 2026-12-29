@@ -19,6 +19,7 @@ import { BookRow, LIST_COLUMNS } from "@/components/books/book-row";
 import { ConfirmDialog } from "@/components/ui/alert-dialog";
 import { Segmented, segClass } from "@/components/ui/segmented";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { ActionTooltip } from "@/components/ui/tooltip";
 import { useAutoCovers } from "@/hooks/use-auto-covers";
 import { useBackup } from "@/hooks/use-backup";
 import { useBookActions, useBooks } from "@/hooks/use-books";
@@ -97,22 +98,22 @@ function SortMenu({
               <span className="font-medium text-ink text-sm">{g.label}</span>
               <div className="flex gap-0.5 rounded-lg bg-seg p-0.5">
                 {g.opts.map(([k, l]) => (
-                  <button
-                    aria-pressed={sort === k}
-                    className={cn(
-                      "whitespace-nowrap rounded-md border-0 px-2 py-1 font-semibold text-xs",
-                      segClass(sort === k)
-                    )}
-                    key={k}
-                    onClick={() => {
-                      onSort(k);
-                      setOpen(false);
-                    }}
-                    title={g.label + " " + l}
-                    type="button"
-                  >
-                    {l}
-                  </button>
+                  <ActionTooltip key={k} label={g.label + " " + l}>
+                    <button
+                      aria-pressed={sort === k}
+                      className={cn(
+                        "whitespace-nowrap rounded-md border-0 px-2 py-1 font-semibold text-xs",
+                        segClass(sort === k)
+                      )}
+                      onClick={() => {
+                        onSort(k);
+                        setOpen(false);
+                      }}
+                      type="button"
+                    >
+                      {l}
+                    </button>
+                  </ActionTooltip>
                 ))}
               </div>
             </div>
@@ -155,40 +156,43 @@ function SortHeader({
   };
 
   return (
-    <button
-      aria-label={`Ordenar por ${label}${
-        isActive ? (isAsc ? " (crescente)" : " (decrescente)") : ""
-      }`}
-      aria-pressed={isActive}
-      className={cn(
-        "group -mx-1 flex items-center gap-1 rounded border-0 bg-transparent px-1 py-0.5 text-left font-semibold text-xs transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-line2",
-        isActive ? "font-bold text-ink" : "text-mute",
-        className
-      )}
-      onClick={handleClick}
-      title={`Ordenar por ${label} (${
+    <ActionTooltip
+      label={`Ordenar por ${label} (${
         isActive
           ? isAsc
             ? "crescente · clique para inverter"
             : "decrescente · clique para inverter"
           : "clique para ordenar"
       })`}
-      type="button"
     >
-      <span className="truncate">{label}</span>
-      <span className="inline-flex size-3.5 flex-none items-center justify-center">
-        {isAsc ? (
-          <ArrowUpIcon aria-hidden="true" className="size-3 text-acc" />
-        ) : isDesc ? (
-          <ArrowDownIcon aria-hidden="true" className="size-3 text-acc" />
-        ) : (
-          <ArrowUpDownIcon
-            aria-hidden="true"
-            className="size-2.5 opacity-0 transition-opacity group-hover:opacity-60"
-          />
+      <button
+        aria-label={`Ordenar por ${label}${
+          isActive ? (isAsc ? " (crescente)" : " (decrescente)") : ""
+        }`}
+        aria-pressed={isActive}
+        className={cn(
+          "group -mx-1 flex items-center gap-1 rounded border-0 bg-transparent px-1 py-0.5 text-left font-semibold text-xs transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-line2",
+          isActive ? "font-bold text-ink" : "text-mute",
+          className
         )}
-      </span>
-    </button>
+        onClick={handleClick}
+        type="button"
+      >
+        <span className="truncate">{label}</span>
+        <span className="inline-flex size-3.5 flex-none items-center justify-center">
+          {isAsc ? (
+            <ArrowUpIcon aria-hidden="true" className="size-3 text-acc" />
+          ) : isDesc ? (
+            <ArrowDownIcon aria-hidden="true" className="size-3 text-acc" />
+          ) : (
+            <ArrowUpDownIcon
+              aria-hidden="true"
+              className="size-2.5 opacity-0 transition-opacity group-hover:opacity-60"
+            />
+          )}
+        </span>
+      </button>
+    </ActionTooltip>
   );
 }
 
@@ -318,18 +322,19 @@ export function ShelfPage() {
         </div>
         {shelfEmpty ? null : (
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              aria-label="Compartilhar"
-              className="flex h-9 items-center gap-2 rounded-full border border-line2 bg-card px-4 font-semibold text-ink text-sm transition-[border-color] duration-200 hover:border-ink max-[640px]:size-11 max-[640px]:justify-center max-[640px]:px-0"
-              onClick={() =>
-                app.openShare(scopeFromShelf(state, toPublicBooks(books)))
-              }
-              title="Compartilhar o que está filtrado"
-              type="button"
-            >
-              <Share2Icon aria-hidden="true" className="size-4" />
-              <span className="max-[640px]:sr-only">Compartilhar</span>
-            </button>
+            <ActionTooltip label="Compartilhar o que está filtrado">
+              <button
+                aria-label="Compartilhar"
+                className="flex h-9 items-center gap-2 rounded-full border border-line2 bg-card px-4 font-semibold text-ink text-sm transition-[border-color] duration-200 hover:border-ink max-[640px]:size-11 max-[640px]:justify-center max-[640px]:px-0"
+                onClick={() =>
+                  app.openShare(scopeFromShelf(state, toPublicBooks(books)))
+                }
+                type="button"
+              >
+                <Share2Icon aria-hidden="true" className="size-4" />
+                <span className="max-[640px]:sr-only">Compartilhar</span>
+              </button>
+            </ActionTooltip>
             <SortMenu onSort={(sort) => setShelf({ sort })} sort={state.sort} />
             <Segmented<ShelfView>
               className="rounded-lg p-1 max-[640px]:hidden"
@@ -369,7 +374,9 @@ export function ShelfPage() {
                 chip={c}
                 key={c.k}
                 on={state.reading === c.k}
-                onClick={() => setShelf({ reading: c.k })}
+                onClick={() =>
+                  setShelf({ reading: state.reading === c.k ? "todos" : c.k })
+                }
               />
             ))}
           </div>
@@ -384,7 +391,11 @@ export function ShelfPage() {
                 chip={c}
                 key={c.k}
                 on={state.situation === c.k}
-                onClick={() => setShelf({ situation: c.k })}
+                onClick={() =>
+                  setShelf({
+                    situation: state.situation === c.k ? "todas" : c.k,
+                  })
+                }
               />
             ))}
           </div>
@@ -462,18 +473,18 @@ export function ShelfPage() {
                 ["list", "Lista", ListIcon],
               ] as const
             ).map(([k, label, Icon]) => (
-              <ToggleGroupItem
-                aria-label={label}
-                className={cn(
-                  "size-11 rounded-md hover:bg-transparent aria-pressed:bg-card",
-                  segClass(state.view === k)
-                )}
-                key={k}
-                title={label}
-                value={k}
-              >
-                <Icon aria-hidden="true" className="size-5" />
-              </ToggleGroupItem>
+              <ActionTooltip key={k} label={label}>
+                <ToggleGroupItem
+                  aria-label={label}
+                  className={cn(
+                    "size-11 rounded-md hover:bg-transparent aria-pressed:bg-card",
+                    segClass(state.view === k)
+                  )}
+                  value={k}
+                >
+                  <Icon aria-hidden="true" className="size-5" />
+                </ToggleGroupItem>
+              </ActionTooltip>
             ))}
           </ToggleGroup>
         </div>

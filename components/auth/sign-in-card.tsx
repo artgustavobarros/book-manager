@@ -207,16 +207,7 @@ function LoginForm({ callbackURL }: { callbackURL: string }) {
           />
         </FieldLabel>
         <div className="flex flex-col gap-2 font-medium text-mute text-xs">
-          {/* "Esqueci minha senha" na linha do rótulo: não altera a altura do cartão do design. */}
-          <div className="flex items-baseline justify-between gap-3">
-            <label htmlFor="login-password">Senha</label>
-            <Link
-              className="font-semibold text-mute text-xs no-underline hover:text-ink"
-              href="/esqueci-senha"
-            >
-              Esqueci minha senha
-            </Link>
-          </div>
+          <label htmlFor="login-password">Senha</label>
           <PasswordInput
             aria-invalid={!!formState.errors.password}
             autoComplete="current-password"
@@ -225,11 +216,21 @@ function LoginForm({ callbackURL }: { callbackURL: string }) {
             placeholder="••••••••"
             {...register("password")}
           />
-          {formState.errors.password ? (
-            <span className="font-normal text-acc text-xs" role="alert">
-              {formState.errors.password.message}
-            </span>
-          ) : null}
+          <div className="flex items-baseline justify-between gap-3">
+            {formState.errors.password ? (
+              <span className="font-normal text-acc text-xs" role="alert">
+                {formState.errors.password.message}
+              </span>
+            ) : (
+              <span />
+            )}
+            <Link
+              className="font-semibold text-mute text-xs no-underline hover:text-ink"
+              href="/esqueci-senha"
+            >
+              Esqueci minha senha
+            </Link>
+          </div>
         </div>
       </div>
       {error ? (

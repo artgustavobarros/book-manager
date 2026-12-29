@@ -1,0 +1,2041 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>
+      Bodega Literária — Arquitetura Fechada: Acesso por Agentes (Pró-Muse)
+    </title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    >
+    <style>
+    :root {
+      --bg: #f4eee3;
+      --card: #fbf8f2;
+      --ink: #1f1b18;
+      --mute: #5e554c;
+      --line: #e2d8c8;
+      --line2: #d8ccb8;
+      --soft: #eee6d8;
+      --hov: #f8f3ea;
+      --hdr: rgba(244, 238, 227, 0.92);
+      --acc: #7a2232;
+      --acc2: #5a1724;
+      --onacc: #fbf8f2;
+      --ouro: #b08a3e;
+      --ouro-bg: rgba(176, 138, 62, 0.12);
+      --ok-bg: #e7f3eb;
+      --ok-fg: #225c39;
+      --warn-bg: #f9eedc;
+      --warn-fg: #7a4c12;
+      --danger-bg: #f9e6e6;
+      --danger-fg: #8c2424;
+      --info-bg: #e7eff6;
+      --info-fg: #234d73;
+      --code-bg: #221c1a;
+      --code-ink: #f1e9dc;
+      --shadow:
+        0 1px 2px rgba(31, 27, 24, 0.05), 0 8px 24px rgba(31, 27, 24, 0.06);
+      --radius: 14px;
+      --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      --font-heading: "Fraunces", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #171312;
+      --card: #221c1a;
+      --ink: #f1e9dc;
+      --mute: #b3a897;
+      --line: #3a302b;
+      --line2: #463a33;
+      --soft: #2e2623;
+      --hov: #2a2320;
+      --hdr: rgba(23, 19, 18, 0.9);
+      --acc: #d0778a;
+      --acc2: #e096a5;
+      --onacc: #1f1b18;
+      --ouro: #c9a35a;
+      --ouro-bg: rgba(201, 163, 90, 0.15);
+      --ok-bg: rgba(56, 150, 95, 0.18);
+      --ok-fg: #8bd4a7;
+      --warn-bg: rgba(201, 145, 58, 0.18);
+      --warn-fg: #e7bd73;
+      --danger-bg: rgba(205, 80, 80, 0.2);
+      --danger-fg: #f09c9c;
+      --info-bg: rgba(90, 148, 200, 0.2);
+      --info-fg: #9cc6eb;
+      --code-bg: #110e0d;
+      --code-ink: #f1e9dc;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--hdr);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--acc);
+      box-shadow: 0 0 0 4px var(--ouro-bg);
+    }
+    .nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--mute);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition:
+        background 0.15s,
+        color 0.15s;
+    }
+    .nav a:hover {
+      background: var(--soft);
+      color: var(--ink);
+    }
+    .theme-btn {
+      border: 1px solid var(--line2);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .theme-btn:hover {
+      background: var(--hov);
+    }
+
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 24px 96px;
+    }
+    section {
+      margin-top: 56px;
+      scroll-margin-top: 84px;
+    }
+    section:first-child {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-heading);
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 600;
+    }
+    h2 {
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--acc);
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      color: var(--mute);
+      max-width: 78ch;
+      margin: 12px 0 0;
+      font-size: 16px;
+    }
+
+    .hero-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mute);
+      font-weight: 600;
+    }
+    .kpi-val {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+    .kpi-note {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 6px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .pill {
+      border: 1px solid var(--line2);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      background: var(--hov);
+      border-color: var(--acc);
+    }
+    .pill.active {
+      background: var(--acc);
+      color: var(--onacc);
+      border-color: var(--acc);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .b-ok {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+    }
+    .b-warn {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+    }
+    .b-danger {
+      background: var(--danger-bg);
+      color: var(--danger-fg);
+    }
+    .b-info {
+      background: var(--info-bg);
+      color: var(--info-fg);
+    }
+    .b-acc {
+      background: var(--ouro-bg);
+      color: var(--acc);
+    }
+
+    /* Interactive Architecture Map */
+    .arch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .arch-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .arch-stage {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .tier {
+      position: relative;
+      border: 1px dashed var(--line2);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: rgba(176, 138, 62, 0.03);
+    }
+    .tier:last-child {
+      margin-bottom: 0;
+    }
+    .tier-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--mute);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nodes-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+    .node {
+      position: relative;
+      text-align: left;
+      border: 1.5px solid var(--line2);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 12px 13px;
+      cursor: pointer;
+      transition:
+        transform 0.14s,
+        border-color 0.14s,
+        box-shadow 0.14s,
+        opacity 0.2s;
+      font-family: inherit;
+    }
+    .node:hover {
+      transform: translateY(-1px);
+      border-color: var(--acc);
+    }
+    .node.dimmed {
+      opacity: 0.36;
+    }
+    .node.future-node {
+      border-style: dashed;
+    }
+    .node.in-flow {
+      border-color: var(--acc);
+      background: var(--card);
+      box-shadow: 0 0 0 3px rgba(122, 34, 50, 0.12);
+    }
+    .node.selected {
+      border-color: var(--ouro);
+      box-shadow: 0 0 0 3px rgba(176, 138, 62, 0.28);
+    }
+    .node-step {
+      position: absolute;
+      top: -9px;
+      right: 10px;
+      background: var(--acc);
+      color: var(--onacc);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      display: none;
+    }
+    .node.in-flow .node-step {
+      display: inline-block;
+    }
+    .node-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .node-sub {
+      font-size: 12px;
+      color: var(--mute);
+      display: block;
+      line-height: 1.35;
+    }
+    .arrow-down {
+      text-align: center;
+      color: var(--mute);
+      font-size: 12px;
+      margin: -8px 0 6px;
+      user-select: none;
+    }
+
+    .flow-steps {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .flow-steps-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acc);
+      margin-bottom: 10px;
+    }
+    .step-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .step-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+    .step-num {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--acc);
+      color: var(--onacc);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .inspector {
+      position: sticky;
+      top: 76px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .inspector-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0 12px;
+    }
+    .inspector h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      margin: 16px 0 6px;
+    }
+    .inspector ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+    .inspector li {
+      margin-bottom: 4px;
+    }
+
+    pre {
+      margin: 8px 0 0;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--soft);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Journey simulator */
+    .journey-box {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 820px) {
+      .journey-box {
+        grid-template-columns: 1fr;
+      }
+    }
+    .journey-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .journey-step-btn {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 11px 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s;
+    }
+    .journey-step-btn:hover {
+      background: var(--hov);
+    }
+    .journey-step-btn.active {
+      background: var(--card);
+      border-color: var(--acc);
+      box-shadow: 0 0 0 2px rgba(122, 34, 50, 0.14);
+    }
+    .journey-screen {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+    }
+    .chat-bubble {
+      max-width: 86%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .chat-user {
+      margin-left: auto;
+      background: var(--acc);
+      color: var(--onacc);
+      border-bottom-right-radius: 4px;
+    }
+    .chat-agent {
+      background: var(--card);
+      border: 1px solid var(--line2);
+      border-bottom-left-radius: 4px;
+    }
+    .mock-cta {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--acc);
+      color: var(--onacc);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .journey-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .btn {
+      border: 1px solid var(--line2);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--hov);
+      border-color: var(--acc);
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--acc);
+      color: var(--onacc);
+      border-color: var(--acc);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--acc2);
+    }
+
+    /* Interactive Config & Audit Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mute);
+      margin-bottom: 6px;
+    }
+    .field input[type="text"],
+    .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line2);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .radio-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .radio-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+    .radio-card {
+      border: 1.5px solid var(--line2);
+      background: var(--bg);
+      border-radius: 11px;
+      padding: 11px 12px;
+      cursor: pointer;
+      display: block;
+    }
+    .radio-card.active {
+      border-color: var(--acc);
+      background: var(--card);
+      box-shadow: 0 0 0 2px rgba(122, 34, 50, 0.12);
+    }
+    .radio-card input {
+      display: none;
+    }
+    .preview-box {
+      border: 1.5px solid var(--line2);
+      border-radius: 13px;
+      padding: 15px;
+      background: var(--bg);
+      margin-bottom: 14px;
+    }
+
+    /* Audit interactive table */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-bar select {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line2);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th,
+    td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--soft);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mute);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .callout {
+      background: var(--ouro-bg);
+      border: 1px solid var(--line2);
+      border-left: 4px solid var(--ouro);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      margin-top: 14px;
+    }
+
+    .decisions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .decision-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .decision-card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--mute);
+    }
+    .decision-card li {
+      margin-bottom: 5px;
+    }
+
+    footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      color: var(--mute);
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span aria-hidden="true" class="brand-dot"></span>
+          <span>Bodega Literária · Arquitetura Fechada (ADR 0004)</span>
+        </div>
+        <nav aria-label="Seções" class="nav">
+          <a href="#arquitetura">Mapa Interativo</a>
+          <a href="#jornada">Jornada no Muse</a>
+          <a href="#simulador-chave">Adicionar Agente &amp; API</a>
+          <a href="#historico">Lixeira &amp; Histórico</a>
+          <a href="#decisoes">Decisões &amp; TODOs</a>
+          <button class="theme-btn" id="themeToggle" type="button">
+            Tema escuro
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="topo">
+        <div class="eyebrow">
+          Decisão Final Travada · ADR 0004 + GLOSSARY.md + docs/TODO.md
+        </div>
+        <h1>
+          Caminho 1: REST v1 + OpenAPI + Chave de agente + Lixeira de 90 dias
+        </h1>
+        <p class="subtitle">
+          Arquitetura <strong>pró-Muse e independente da Meta</strong>: o
+          usuário já cadastrado acessa <code>/configuracoes</code>, cria uma
+          <strong>Chave de agente</strong>
+          com
+          <strong>Permissão</strong>
+          explícita e conecta o
+          <strong>Meta Muse</strong>
+          (ou qualquer agente) sobre os mesmos serviços de
+          <code>lib/services/*</code>
+          — com
+          <strong>Lixeira reversível de 90 dias</strong>
+          e
+          <strong>histórico completo e filtrável</strong>
+          de todas as alterações feitas por agentes.
+        </p>
+
+        <div class="hero-grid">
+          <div class="kpi">
+            <div class="kpi-label">Conexão Escolhida</div>
+            <div class="kpi-val">Caminho 1 · Chave de agente</div>
+            <div class="kpi-note">
+              Criada em <code>/configuracoes</code> (30d, 90d, 1 ano ou
+              <strong>Sem expiração</strong>; até 5 ativas; hash no Postgres).
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Superfície Pró-Muse</div>
+            <div class="kpi-val">/api/v1/* + OpenAPI + Poppy</div>
+            <div class="kpi-note">
+              <code>/api/v1/openapi.json</code>
+              e <code>/.well-known/poppy.json</code> públicos; no Muse a chave
+              entra no cofre <code>hatch-authd</code>.
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Segurança de Remoção</div>
+            <div class="kpi-val">Lixeira de 90 dias</div>
+            <div class="kpi-note">
+              Soft delete unificado (humano + agente). Cron diário da Vercel
+              apaga definitivamente após 90 dias.
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Transparência Total</div>
+            <div class="kpi-val">Histórico completo + filtros</div>
+            <div class="kpi-note">
+              Todas as escritas de agentes salvas em
+              <code>agent_audit_log</code>, filtráveis por ação, período e
+              agente.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE ARCHITECTURE MAP -->
+      <section id="arquitetura">
+        <h2>1. Mapa Interativo da Arquitetura Final</h2>
+        <p class="subtitle">
+          Selecione um <strong>fluxo</strong> para ver o caminho real das
+          chamadas (os fluxos futuros aparecem com borda tracejada e estão em
+          <code>docs/TODO.md</code>). Clique em qualquer bloco para inspecionar
+          arquivos e regras.
+        </p>
+
+        <div aria-label="Fluxos de arquitetura" class="pill-row" role="tablist">
+          <button
+            aria-selected="true"
+            class="pill active"
+            data-flow="muse-v1"
+            role="tab"
+            type="button"
+          >
+            Escopo Atual · Meta Muse (Chave + OpenAPI)
+          </button>
+          <button
+            aria-selected="false"
+            class="pill"
+            data-flow="web-human"
+            role="tab"
+            type="button"
+          >
+            Escopo Atual · Usuário Humano (App Web + Lixeira)
+          </button>
+          <button
+            aria-selected="false"
+            class="pill"
+            data-flow="future-oauth"
+            role="tab"
+            type="button"
+          >
+            Futuro (TODO) · Método 2 (OAuth 2.1)
+          </button>
+          <button
+            aria-selected="false"
+            class="pill"
+            data-flow="future-mcp"
+            role="tab"
+            type="button"
+          >
+            Futuro (TODO) · Outros Agentes via MCP
+          </button>
+        </div>
+
+        <div class="arch-layout">
+          <div class="arch-stage">
+            <!-- TIER 1 -->
+            <div class="tier">
+              <div class="tier-title">
+                <span>Camada 1 · Clientes &amp; Agentes</span>
+                <span class="badge b-info">Quem opera a Bodega</span>
+              </div>
+              <div class="nodes-row">
+                <button class="node" data-node="muse-agent" type="button">
+                  <span class="node-step"></span>
+                  <span class="node-title">Meta Muse (Agente)</span>
+                  <span class="node-sub"
+                    >Lê OpenAPI + guarda chave no cofre
+                    <code>hatch-authd</code>
+                    / Sentinel</span
+                  >
+                </button>
+                <button class="node" data-node="web-ui" type="button">
+                  <span class="node-step"></span>
+                  <span class="node-title">Bodega Web UI</span>
+                  <span class="node-sub"
+                    >Estante, Painel, Lixeira,
+                    <code>/configuracoes</code>
+                    (Agentes + Histórico)</span
+                  >
+                </button>
+                <button
+                  class="node future-node"
+                  data-node="other-agents"
+                  type="button"
+                >
+                  <span class="node-step"></span>
+                  <span class="node-title">Outros Agentes (Futuro)</span>
+                  <span class="node-sub"
+                    >OpenBot, Claude, Cursor, Hermes via MCP</span
+                  >
+                </button>
+              </div>
+            </div>
+
+            <div class="arrow-down">
+              ▼ Descoberta Pública &amp; Autenticação ▼
+            </div>
+
+            <!-- TIER 2 -->
+            <div class="tier">
+              <div class="tier-title">
+                <span>Camada 2 · Descoberta &amp; Credencial Delegada</span>
+                <span class="badge b-acc"
+                  >Caminho 1 Agora · Método 2 no TODO</span
+                >
+              </div>
+              <div class="nodes-row">
+                <button class="node" data-node="discovery" type="button">
+                  <span class="node-step"></span>
+                  <span class="node-title">OpenAPI + poppy.json</span>
+                  <span class="node-sub"
+                    ><code>/api/v1/openapi.json</code>
+                    e <code>/.well-known/poppy.json</code> (públicos)</span
+                  >
+                </button>
+                <button class="node" data-node="agent-keys" type="button">
+                  <span class="node-step"></span>
+                  <span class="node-title">Chave de agente (Bearer)</span>
+                  <span class="node-sub"
+                    >Exige <code>emailVerified</code> · 2 Permissões · hash ·
+                    até 5 ativas</span
+                  >
+                </button>
+                <button
+                  class="node future-node"
+                  data-node="oauth-future"
+                  type="button"
+                >
+                  <span class="node-step"></span>
+                  <span class="node-title">OAuth 2.1 · Método 2 (TODO)</span>
+                  <span class="node-sub"
+                    >Login 1 clique (<code>/consent</code>, CIMD/DCR) — testar
+                    depois</span
+                  >
+                </button>
+              </div>
+            </div>
+
+            <div class="arrow-down">
+              ▼ Portas Separadas (Sem Misturar Cookie Web com Bearer) ▼
+            </div>
+
+            <!-- TIER 3 -->
+            <div class="tier">
+              <div class="tier-title">
+                <span>Camada 3 · Superfícies sobre o Mesmo Domínio</span>
+                <span class="badge b-ok">Mesmos Serviços</span>
+              </div>
+              <div class="nodes-row">
+                <button class="node" data-node="rest-v1" type="button">
+                  <span class="node-step"></span>
+                  <span class="node-title">REST API v1 (/api/v1/*)</span>
+                  <span class="node-sub"
+                    >Livros, Leitura, Empréstimo, Devolução, Lixeira, Metas,
+                    Painel</span
+                  >
+                </button>
+                <button class="node" data-node="web-api" type="button">
+                  <span class="node-step"></span>
+                  <span class="node-title">Rotas Web (/api/*)</span>
+                  <span class="node-sub"
+                    >Cookie <code>withSession</code> · inclui esvaziar Lixeira e
+                    conta</span
+                  >
+                </button>
+                <button
+                  class="node future-node"
+                  data-node="mcp-future"
+                  type="button"
+                >
+                  <span class="node-step"></span>
+                  <span class="node-title">Remote MCP /api/mcp (TODO)</span>
+                  <span class="node-sub"
+                    >Adaptador fino Streamable HTTP sobre os mesmos
+                    serviços</span
+                  >
+                </button>
+              </div>
+            </div>
+
+            <div class="arrow-down">
+              ▼ Núcleo Headless + Lixeira 90d + Auditoria ▼
+            </div>
+
+            <!-- TIER 4 -->
+            <div class="tier">
+              <div class="tier-title">
+                <span>Camada 4 · Cérebro da Bodega &amp; Persistência</span>
+                <span class="badge b-ok">Fonte Única de Verdade</span>
+              </div>
+              <div class="nodes-row">
+                <button class="node" data-node="core" type="button">
+                  <span class="node-step"></span>
+                  <span class="node-title">lib/services/* + lib/domain/*</span>
+                  <span class="node-sub"
+                    >Regras de Leitura, Situação, Devolução, Lixeira (<code
+                      >deletedAt</code
+                    >), Zod</span
+                  >
+                </button>
+                <button class="node" data-node="db-audit" type="button">
+                  <span class="node-step"></span>
+                  <span class="node-title">Postgres + Cron Diário</span>
+                  <span class="node-sub"
+                    ><code>books.deletedAt</code>
+                    (90d), <code>agent_audit_log</code>,
+                    <code>rate_limit</code></span
+                  >
+                </button>
+              </div>
+            </div>
+
+            <div class="flow-steps">
+              <div class="flow-steps-title" id="flowTitle">
+                Roteiro do fluxo selecionado
+              </div>
+              <ol class="step-list" id="flowStepList"></ol>
+            </div>
+          </div>
+
+          <aside aria-live="polite" class="inspector" id="inspector">
+            <div class="eyebrow" style="margin-bottom:4px;">
+              Inspetor de Componente
+            </div>
+            <h3 id="inspTitle">Clique em qualquer bloco</h3>
+            <div class="inspector-meta" id="inspBadges"></div>
+            <p
+              id="inspDesc"
+              style="margin:0; font-size:14px; color:var(--mute);"
+            ></p>
+            <h4>No repositório da Bodega Literária</h4>
+            <ul id="inspFiles"></ul>
+            <h4>Regras &amp; segurança</h4>
+            <ul id="inspSecurity"></ul>
+            <h4>Contrato / Exemplo</h4>
+            <pre><code id="inspCode"></code></pre>
+          </aside>
+        </div>
+      </section>
+
+      <!-- JOURNEY SIMULATOR -->
+      <section id="jornada">
+        <h2>2. Jornada Real do Usuário (Caminho 1 Fechado)</h2>
+        <p class="subtitle">
+          Do cadastro da <strong>Chave de agente</strong> em
+          <code>/configuracoes</code>
+          até o uso diário pelo Meta Muse, com
+          <strong>Lixeira de 90 dias</strong>
+          e
+          <strong>histórico filtrável</strong>.
+        </p>
+
+        <div class="card" style="margin-top:18px;">
+          <div class="journey-box">
+            <div class="journey-nav" id="journeyNav"></div>
+            <div class="journey-screen">
+              <div id="journeyContent"></div>
+              <div class="journey-controls">
+                <button class="btn" id="prevStep" type="button">
+                  ← Anterior
+                </button>
+                <span
+                  id="stepCounter"
+                  style="font-size:13px; color:var(--mute); font-weight:600;"
+                ></span>
+                <button class="btn btn-primary" id="nextStep" type="button">
+                  Próximo →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMULATOR: ADD AGENT + API ENDPOINTS -->
+      <section id="simulador-chave">
+        <h2>3. Simulador: "Adicionar agente" em <code>/configuracoes</code></h2>
+        <p class="subtitle">
+          Experimente configurar um <strong>Agente conectado</strong> com as
+          regras fechadas no ADR 0004 e veja ao vivo a instrução gerada para o
+          Muse e os endpoints liberados.
+        </p>
+
+        <div class="lab-grid" style="margin-top:18px;">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Novo Agente conectado</h3>
+
+            <div class="field">
+              <label for="agentName">Nome do agente</label>
+              <input id="agentName" maxlength="60" type="text" value="Meu Muse">
+            </div>
+
+            <div class="field">
+              <label>Permissão</label>
+              <div class="radio-cards">
+                <label class="radio-card" id="cardRead">
+                  <input name="perm" type="radio" value="acervo:read">
+                  <strong>Somente leitura</strong>
+                  <div
+                    style="font-size:12px; color:var(--mute); margin-top:3px;"
+                  >
+                    <code>acervo:read</code>
+                    · Consultar livros, Painel, empréstimos e metas.
+                  </div>
+                </label>
+                <label class="radio-card active" id="cardWrite">
+                  <input checked name="perm" type="radio" value="acervo:write">
+                  <strong>Leitura e escrita</strong>
+                  <div
+                    style="font-size:12px; color:var(--mute); margin-top:3px;"
+                  >
+                    <code>acervo:write</code>
+                    · Tudo + adicionar, editar, emprestar, Devolução, Lixeira e
+                    meta.
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="expirySelect">Validade da Chave de agente</label>
+              <select id="expirySelect">
+                <option value="30d">30 dias</option>
+                <option selected value="90d">90 dias (recomendado)</option>
+                <option value="1y">1 ano</option>
+                <option value="never">Sem expiração (chave eterna)</option>
+              </select>
+            </div>
+
+            <div
+              class="callout"
+              id="expiryWarning"
+              style="display:none; margin-top:8px;"
+            >
+              <strong>Chave sem expiração:</strong>
+              continuará válida até você clicar em <strong>Revogar</strong> em
+              Configurações. Cole-a apenas no prompt seguro do Muse (<code
+                >hatch-authd</code
+              >), nunca no texto do chat.
+            </div>
+
+            <div class="callout" style="margin-top:12px;">
+              <strong>Pré-requisito de segurança (ADR 0003 + 0004):</strong>
+              contas sem e-mail verificado (<code>emailVerified: false</code>)
+              veem um aviso para confirmar o e-mail antes de criar qualquer
+              <strong>Chave de agente</strong>. Máximo de
+              <strong>5 chaves ativas</strong>
+              por conta.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:10px;">
+              Resultado exibido uma única vez ao criar
+            </h3>
+            <div class="preview-box" id="createdPreview"></div>
+
+            <h3 style="margin-bottom:8px;">
+              Endpoints <code>/api/v1/*</code> liberados para esta Permissão
+            </h3>
+            <pre><code id="endpointsPreview"></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRASH & AUDIT SIMULATOR -->
+      <section id="historico">
+        <h2>4. Lixeira de 90 dias &amp; Histórico Completo Filtrável</h2>
+        <p class="subtitle">
+          Teste os filtros do histórico de alterações feitas por agentes (<code
+            >agent_audit_log</code
+          >). Leituras puras (<code>GET</code>) não poluem a tabela — 100% das
+          escritas ficam registradas permanentemente.
+        </p>
+
+        <div class="card" style="margin-top:18px;">
+          <div class="filter-bar">
+            <select aria-label="Filtrar por ação" id="filterAction">
+              <option value="all">Todas as ações</option>
+              <option value="livro.criado">Livro adicionado</option>
+              <option value="leitura.atualizada">Leitura atualizada</option>
+              <option value="emprestimo.registrado">
+                Empréstimo / Devolução
+              </option>
+              <option value="lixeira.enviado">Lixeira / Restauração</option>
+              <option value="meta.atualizada">Meta anual</option>
+            </select>
+            <select aria-label="Filtrar por agente" id="filterAgent">
+              <option value="all">Todos os agentes</option>
+              <option value="Meu Muse">Meu Muse</option>
+              <option value="Muse Celular">Muse Celular</option>
+            </select>
+            <select aria-label="Filtrar por período" id="filterPeriod">
+              <option value="all">Todo o período</option>
+              <option value="7">Últimos 7 dias</option>
+              <option value="30">Últimos 30 dias</option>
+              <option value="90">Últimos 90 dias</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Quando</th>
+                  <th>Agente conectado</th>
+                  <th>Ação</th>
+                  <th>Resumo</th>
+                </tr>
+              </thead>
+              <tbody id="auditBody"></tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Regras da Lixeira (humano + agente):</strong>
+            enviar um livro para a <strong>Lixeira</strong> preenche
+            <code>books.deletedAt</code>
+            e remove o livro imediatamente da Estante, do Painel, dos gráficos
+            de Dados, da estante pública e da contagem da Meta anual. Dentro de
+            <strong>90 dias</strong>
+            pode ser restaurado pelo site ou pelo agente (<code
+              >acervo:write</code
+            >). Após 90 dias, o cron diário da Vercel (<code>0 6 * * *</code>)
+            apaga definitivamente.
+            <em>Esvaziar lixeira / apagar agora</em>
+            fica bloqueado para agentes.
+          </div>
+        </div>
+      </section>
+
+      <!-- DECISIONS & TODOS -->
+      <section id="decisoes">
+        <h2>5. Resumo das Decisões Travadas &amp; Backlog Futuro</h2>
+        <p class="subtitle">
+          Documentação sincronizada no repositório após o
+          <em>grill-with-docs</em>.
+        </p>
+
+        <div class="decisions-grid">
+          <div class="decision-card">
+            <span class="badge b-ok">Fechado · ADR 0004</span>
+            <h3 style="margin-top:8px;">Escopo do Primeiro Corte</h3>
+            <ul>
+              <li>
+                <strong>Caminho 1:</strong> <code>/configuracoes</code> →
+                "Adicionar agente" (Chave de agente em hash, até 5 ativas,
+                validade 30d/90d/1a/Sem expiração)
+              </li>
+              <li>
+                <strong>2 Permissões:</strong> <code>acervo:read</code> e
+                <code>acervo:write</code>
+              </li>
+              <li>
+                <strong>API v1 + OpenAPI:</strong> <code>/api/v1/*</code> +
+                <code>/api/v1/openapi.json</code>
+                +
+                <code>/.well-known/poppy.json</code>
+              </li>
+              <li>
+                <strong>Segurança:</strong> <code>emailVerified: true</code>,
+                rate limit no Postgres, Previews isolados
+              </li>
+              <li>
+                <strong>Lixeira 90d</strong>
+                unificada + <strong>Histórico completo</strong> filtrável
+              </li>
+            </ul>
+          </div>
+
+          <div class="decision-card">
+            <span class="badge b-acc">Fechado · GLOSSARY.md</span>
+            <h3 style="margin-top:8px;">Vocabulário Canônico</h3>
+            <ul>
+              <li>
+                <strong>Lixeira:</strong>
+                local temporário (90 dias) distinto de <strong>Doado</strong>
+              </li>
+              <li>
+                <strong>Agente conectado:</strong>
+                assistente externo autorizado
+              </li>
+              <li>
+                <strong>Permissão:</strong> <em>Somente leitura</em> ou
+                <em>Leitura e escrita</em>
+              </li>
+              <li>
+                <strong>Chave de agente:</strong>
+                credencial criada em Configurações
+              </li>
+              <li>
+                Mantém <strong>Leitura</strong>, <strong>Situação</strong>,
+                <strong>Devolução</strong>
+                e <strong>Doado</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="decision-card">
+            <span class="badge b-warn">Adiado · docs/TODO.md</span>
+            <h3 style="margin-top:8px;">Explorar Posteriormente</h3>
+            <ul>
+              <li>
+                <strong>Método 2 (OAuth 2.1):</strong>
+                testar login automático estilo Google Drive (<code
+                  >@better-auth/oauth-provider</code
+                >, <code>/consent</code>, CIMD/DCR e bloco <code>auth</code> no
+                <code>poppy.json</code>)
+              </li>
+              <li>
+                <strong>Remote MCP (<code>/api/mcp</code>):</strong>
+                adaptador fino para OpenBot, Claude, Cursor e Hermes
+              </li>
+              <li>
+                <strong>Backup Google Sheets:</strong>
+                conferir ponta a ponta se conexão, exportação e cron diário
+                funcionam de verdade
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span
+        >Bodega Literária · Sincronizado com <code>GLOSSARY.md</code>,
+        <code>docs/adr/0004-acesso-de-agentes.md</code>
+        e
+        <code>docs/TODO.md</code></span
+      >
+      <span>Arquitetura pronta para planejamento de implementação</span>
+    </footer>
+
+    <script>
+    "use strict";
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "Tema escuro" : "Tema claro";
+    });
+
+    const NODES = {
+      "muse-agent": {
+        title: "Meta Muse (Agente Conectado)",
+        badges: [
+          ["Cliente Prioritário", "b-acc"],
+          ["hatch-authd + Sentinel", "b-ok"],
+        ],
+        desc: "O usuário cola a instrução pronta da Bodega Literária no Muse. O Muse lê /api/v1/openapi.json, cria o conector e guarda a Chave de agente no cofre cifrado hatch-authd — nunca na memória do modelo.",
+        files: ["Externo ao repositório (ambiente Meta Muse)"],
+        security: [
+          "Chave inserida apenas no prompt seguro do Muse (hatch-authd)",
+          "Proxy Sentinel injeta Authorization: Bearer apenas na saída de rede",
+          "Revogação imediata na Bodega corta o acesso na hora",
+        ],
+        code: `// Instrução pronta (1 clique em /configuracoes):
+"Cria um conector para minha Bodega Literária usando
+a documentação OpenAPI em:
+https://bodegaliteraria.com/api/v1/openapi.json"`,
+      },
+      "web-ui": {
+        title: "Bodega Web UI (Next.js App Router)",
+        badges: [
+          ["Já existe", "b-ok"],
+          ["Governança & Visual", "b-info"],
+        ],
+        desc: "Continua sendo a interface visual (Estante, Painel, Dados, Estante Pública) e ganha: aba 'Agentes' em /configuracoes (criar/revogar chaves + histórico filtrável) e tela da Lixeira de 90 dias.",
+        files: [
+          "app/(app)/configuracoes/page.tsx · + seção 'Agentes'",
+          "app/(app)/estante/page.tsx · + acesso à Lixeira de 90 dias",
+        ],
+        security: [
+          "Esvaziar Lixeira / exclusão definitiva imediata só existe na UI web",
+          "Conta, senha, e-mail, Google Sheets, foto IA e estante pública só na UI web",
+        ],
+        code: `// Exclusivo da UI Web (bloqueado para agentes):
+- Esvaziar Lixeira / apagar livro definitivamente agora
+- Excluir conta, trocar senha/e-mail ou gerenciar OAuth
+- Google Sheets, foto por IA (OpenRouter) e Estante Pública`,
+      },
+      "other-agents": {
+        title: "Outros Agentes (OpenBot, Claude, Cursor, Hermes)",
+        badges: [["Futuro · docs/TODO.md", "b-warn"]],
+        desc: "Qualquer agente que consuma OpenAPI já funciona no Caminho 1. Na fase futura, o adaptador /api/mcp entrega conexão plug-and-play para agentes MCP nativos.",
+        files: ["docs/TODO.md"],
+        security: [
+          "Compartilhará as mesmas Permissões, rate limit e histórico de auditoria",
+        ],
+        code: `// Fase futura (docs/TODO.md):
+// Adaptador /api/mcp sobre os mesmos lib/services/*`,
+      },
+      discovery: {
+        title: "Descoberta Pública: OpenAPI + poppy.json",
+        badges: [
+          ["Público (sem dados)", "b-ok"],
+          ["Produção HTTPS", "b-acc"],
+        ],
+        desc: "Expõe o contrato público das operações em /api/v1/openapi.json (gerado de Zod) e a placa de entrada em /.well-known/poppy.json voltados ao domínio fixo de produção (Previews isolados conforme ADR 0002).",
+        files: [
+          "app/api/v1/openapi.json/route.ts",
+          "app/.well-known/poppy.json/route.ts",
+        ],
+        security: [
+          "Zero dados de usuários ou segredos nos arquivos públicos",
+          "Descrições alinhadas ao GLOSSARY.md (Leitura, Situação, Devolução, Doado, Lixeira)",
+        ],
+        code: `{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "Bodega Literária",
+    "domain": "bodegaliteraria.com"
+  },
+  "apis": [
+    {
+      "type": "openapi",
+      "endpoint": "https://bodegaliteraria.com/api/v1/openapi.json",
+      "description": "Acervo, Leitura, Situação, Devolução, Lixeira (90d) e metas anuais."
+    }
+  ]
+}`,
+      },
+      "agent-keys": {
+        title: "Chave de agente (Caminho 1 Fechado)",
+        badges: [
+          ["Escopo Atual", "b-ok"],
+          ["ADR 0004", "b-acc"],
+        ],
+        desc: "Criada pelo usuário em /configuracoes (somente se emailVerified === true). Aceita 2 Permissões (acervo:read ou acervo:write) e validade de 30d, 90d, 1 ano ou Sem expiração.",
+        files: [
+          "lib/db/schema.ts (tabela agent_keys ou plugin apiKey do Better Auth)",
+          "lib/agent-auth.ts (resolução de Bearer + checagem de Permissão + rate limit)",
+        ],
+        security: [
+          "Exige emailVerified: true (consistente com ADR 0003)",
+          "Limite de 5 chaves ativas por usuário; exibida 1 única vez; salva em hash",
+          "Rate limit dedicado por (userId, keyId) na tabela rate_limit do Postgres",
+        ],
+        code: `Authorization: Bearer bdg_live_xxxxxxxxxxxxxxxxxxxx
+// Servidor valida hash -> extrai (userId, keyId, permission)
+// -> checa expiração/revogação -> aplica rate limit -> libera rota`,
+      },
+      "oauth-future": {
+        title: "OAuth 2.1 · Método 2 (Adiado — docs/TODO.md)",
+        badges: [["Futuro · TODO", "b-warn"]],
+        desc: "Login automático estilo Google Drive (@better-auth/oauth-provider + /consent + CIMD/DCR + bloco auth no poppy.json). Registrado em docs/TODO.md para testar posteriormente sem travar o primeiro corte.",
+        files: ["docs/TODO.md"],
+        security: [
+          "Quando testado, reutilizará exatamente os mesmos /api/v1/*, Permissões e agent_audit_log",
+        ],
+        code: `// docs/TODO.md:
+// [ ] Testar Método 2 (OAuth 2.1 automático estilo Google Drive)`,
+      },
+      "rest-v1": {
+        title: "REST API v1 (/api/v1/*)",
+        badges: [
+          ["Pró-Muse", "b-acc"],
+          ["Bearer Auth", "b-ok"],
+        ],
+        desc: "Operações de negócio claras e compactas para agentes: busca/paginação do acervo, criação rápida (só title obrigatório + idempotência), edição, empréstimo/Devolução, envio/restauração na Lixeira, Painel e metas anuais.",
+        files: [
+          "app/api/v1/books/route.ts · GET (filtros/paginação) / POST",
+          "app/api/v1/books/[id]/route.ts · GET / PATCH / DELETE (Lixeira)",
+          "app/api/v1/books/[id]/restore/route.ts · POST (Restaurar)",
+          "app/api/v1/books/[id]/loan/route.ts · POST (Emprestar) / DELETE (Devolução)",
+          "app/api/v1/summary/route.ts · GET (Painel + estatísticas)",
+          "app/api/v1/goals/[year]/route.ts · GET / PUT",
+        ],
+        security: [
+          "Autenticada exclusivamente por Chave de agente (Bearer)",
+          "userId sempre vem da chave validada (nunca de parâmetro)",
+          "Toda escrita grava linha legível em agent_audit_log",
+        ],
+        code: `DELETE /api/v1/books/{id}        // Move para Lixeira (90 dias)
+POST   /api/v1/books/{id}/restore // Restaura da Lixeira
+POST   /api/v1/books/{id}/loan    // Emprestado (+ borrower)
+DELETE /api/v1/books/{id}/loan    // Devolução (volta a Em casa, mantém Leitura)`,
+      },
+      "web-api": {
+        title: "Rotas Web Atuais (/api/*)",
+        badges: [
+          ["Já existe", "b-ok"],
+          ["Cookie Session", "b-info"],
+        ],
+        desc: "Continuam servindo o frontend React/TanStack Query com cookie HttpOnly SameSite=Lax, ganhando suporte à Lixeira de 90 dias (listar, restaurar e esvaziar/apagar definitivamente).",
+        files: [
+          "lib/api.ts (withSession)",
+          "app/api/books/*, app/api/goals/*, app/api/settings/*",
+        ],
+        security: [
+          "Sem mistura de cookie de navegador com Bearer token de agentes",
+        ],
+        code: `// UI Web mantém cookie SameSite=Lax + ações exclusivas:
+// esvaziar Lixeira, conta, Google Sheets, foto IA e estante pública.`,
+      },
+      "mcp-future": {
+        title: "Remote MCP (/api/mcp — Futuro)",
+        badges: [["Futuro · TODO", "b-warn"]],
+        desc: "Adaptador fino Streamable HTTP para conectar OpenBot, Claude, Cursor e Hermes diretamente aos mesmos serviços de lib/services/*.",
+        files: ["docs/TODO.md"],
+        security: [
+          "Reutilizará as mesmas Permissões (acervo:read / acervo:write) e auditoria",
+        ],
+        code: "// Mesmo núcleo de negócio, zero duplicação de regras.",
+      },
+      core: {
+        title: "Core Headless (lib/services/* + lib/domain/*)",
+        badges: [
+          ["Já existe!", "b-ok"],
+          ["Fonte Única", "b-acc"],
+        ],
+        desc: "Centraliza todas as regras de domínio da Bodega Literária — agora incluindo filtros por deletedAt IS NULL (Lixeira) em Estante, Painel, Dados, Estante Pública e Meta anual.",
+        files: [
+          "lib/services/books.ts (softDeleteBook, restoreBook, purgeExpiredTrash)",
+          "lib/services/goals.ts, lib/domain/book-state.ts, lib/domain/shelf.ts",
+          "lib/validation/book.ts",
+        ],
+        security: [
+          "Todas as queries filtram por userId + deletedAt IS NULL por padrão",
+          "Mesmas validações Zod e limites (MAX_BULK_BOOKS) para humano e agente",
+        ],
+        code: `// Invariante unificada:
+// Livro na Lixeira (deletedAt != null) não aparece na Estante,
+// no Painel, nos gráficos, na Estante Pública nem na contagem da Meta.`,
+      },
+      "db-audit": {
+        title: "Postgres (Neon/PGlite) + Cron Diário + Auditoria",
+        badges: [
+          ["Sem infra extra", "b-ok"],
+          ["ADR 0003 + 0004", "b-info"],
+        ],
+        desc: "Mantém tudo no Postgres: books.deleted_at (Lixeira de 90 dias), chaves em hash, agent_audit_log permanente (filtrável por ação, período e agente) e rate_limit. O cron diário existente em vercel.json (06h UTC) purga livros na Lixeira há mais de 90 dias.",
+        files: [
+          "lib/db/schema.ts + drizzle/ migrations",
+          "vercel.json (cron diário 0 6 * * *)",
+        ],
+        security: [
+          "Histórico grava 100% das escritas de agentes (leituras GET ficam de fora)",
+          "Exclusão definitiva após 90 dias automática no cron diário",
+        ],
+        code: `agent_audit_log (
+  id, user_id, key_id, agent_name,
+  action, book_id, book_title, summary, created_at
+)`,
+      },
+    };
+
+    const FLOWS = {
+      "muse-v1": {
+        title:
+          "Escopo Atual · Meta Muse conectado via Caminho 1 (Chave de agente + OpenAPI)",
+        nodes: [
+          "muse-agent",
+          "discovery",
+          "agent-keys",
+          "rest-v1",
+          "core",
+          "db-audit",
+        ],
+        steps: [
+          "Usuário (com e-mail verificado) cria uma Chave de agente em /configuracoes escolhendo nome, Permissão e validade (incluindo Sem expiração).",
+          "Usuário copia a instrução pronta e cola no Muse; o Muse lê /api/v1/openapi.json (e/ou /.well-known/poppy.json).",
+          "Usuário cola a Chave de agente apenas no prompt seguro do Muse (cofre hatch-authd, fora do contexto do LLM).",
+          "Ao conversar no dia a dia, o proxy Sentinel do Muse chama /api/v1/* com Authorization: Bearer <chave>.",
+          "Bodega valida hash da chave + Permissão + rate limit e executa lib/services/* para o userId dono da chave.",
+          "Toda alteração grava um registro legível em agent_audit_log (visível com filtros em /configuracoes); exclusões vão para a Lixeira de 90 dias.",
+        ],
+      },
+      "web-human": {
+        title:
+          "Escopo Atual · Usuário Humano na Web UI (+ Lixeira de 90 dias e Auditoria)",
+        nodes: ["web-ui", "web-api", "core", "db-audit"],
+        steps: [
+          "Usuário navega no site (Estante, Painel, Dados, Estante Pública, Lixeira e /configuracoes → Agentes).",
+          "Rotas /api/* autenticam por cookie de sessão (withSession) sem interferir na API v1.",
+          "Remover um livro na UI também envia para a Lixeira de 90 dias; apenas na UI existe a opção de esvaziar/apagar definitivamente agora.",
+          "Cron diário da Vercel (06h UTC) limpa automaticamente livros na Lixeira há mais de 90 dias.",
+        ],
+      },
+      "future-oauth": {
+        title:
+          "Futuro (docs/TODO.md) · Método 2: Login automático via OAuth 2.1",
+        nodes: [
+          "muse-agent",
+          "discovery",
+          "oauth-future",
+          "rest-v1",
+          "core",
+          "db-audit",
+        ],
+        steps: [
+          "Registrado em docs/TODO.md para testar posteriormente — fora do escopo imediato.",
+          "No futuro, o bloco auth de /.well-known/poppy.json apontará para o OAuth 2.1 do Better Auth (/consent + CIMD/DCR).",
+          "Reaproveitará 100% da mesma REST API v1, das 2 Permissões e do agent_audit_log sem reescrever o núcleo.",
+        ],
+      },
+      "future-mcp": {
+        title:
+          "Futuro (docs/TODO.md) · Outros agentes (OpenBot, Claude, Cursor, Hermes) via Remote MCP",
+        nodes: ["other-agents", "agent-keys", "mcp-future", "core", "db-audit"],
+        steps: [
+          "Registrado em docs/TODO.md como segunda superfície fina sobre os mesmos serviços.",
+          "Exporá /api/mcp (Streamable HTTP) com exatamente as mesmas operações, Permissões e histórico.",
+        ],
+      },
+    };
+
+    let currentFlow = "muse-v1";
+    let selectedNode = "agent-keys";
+
+    function renderFlow() {
+      const flow = FLOWS[currentFlow];
+      document.getElementById("flowTitle").textContent = flow.title;
+      document.querySelectorAll(".node").forEach((el) => {
+        const id = el.dataset.node;
+        const idx = flow.nodes.indexOf(id);
+        el.classList.remove("in-flow", "dimmed", "selected");
+        const badge = el.querySelector(".node-step");
+        if (idx >= 0) {
+          el.classList.add("in-flow");
+          badge.textContent = String(idx + 1);
+        } else {
+          el.classList.add("dimmed");
+          badge.textContent = "";
+        }
+        if (id === selectedNode) {
+          el.classList.add("selected");
+        }
+      });
+      document.getElementById("flowStepList").innerHTML = flow.steps
+        .map(
+          (s, i) =>
+            `<li class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></li>`
+        )
+        .join("");
+    }
+
+    function renderInspector(nodeId) {
+      selectedNode = nodeId;
+      const d = NODES[nodeId];
+      if (!d) {
+        return;
+      }
+      document.getElementById("inspTitle").textContent = d.title;
+      document.getElementById("inspBadges").innerHTML = d.badges
+        .map(([label, cls]) => `<span class="badge ${cls}">${label}</span>`)
+        .join("");
+      document.getElementById("inspDesc").textContent = d.desc;
+      document.getElementById("inspFiles").innerHTML = d.files
+        .map((f) => `<li><code>${f}</code></li>`)
+        .join("");
+      document.getElementById("inspSecurity").innerHTML = d.security
+        .map((s) => `<li>${s}</li>`)
+        .join("");
+      document.getElementById("inspCode").textContent = d.code;
+      renderFlow();
+    }
+
+    document.querySelectorAll("[data-flow]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFlow = btn.dataset.flow;
+        document.querySelectorAll("[data-flow]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", String(b === btn));
+        });
+        selectedNode =
+          FLOWS[currentFlow].nodes[2] || FLOWS[currentFlow].nodes[0];
+        renderInspector(selectedNode);
+      });
+    });
+
+    document.querySelectorAll(".node").forEach((el) => {
+      el.addEventListener("click", () => renderInspector(el.dataset.node));
+    });
+    renderInspector("agent-keys");
+
+    // Journey simulator
+    const JOURNEY_STEPS = [
+      {
+        title: "1. Adicionar agente em /configuracoes",
+        sub: "Nome + 2 Permissões + validade opcional",
+        html: `
+          <span class="badge b-acc" style="margin-bottom:12px;">Na Bodega · /configuracoes → Agentes</span>
+          <div class="preview-box" style="margin-bottom:0;">
+            <strong>Criar Chave de agente</strong>
+            <p style="font-size:13px; color:var(--mute); margin:6px 0 8px;">Conta verificada ✓ · 1 de 5 chaves ativas</p>
+            <ul style="margin:0; padding-left:18px; font-size:13.5px;">
+              <li>Nome: <strong>Meu Muse</strong></li>
+              <li>Permissão: <strong>Leitura e escrita</strong> (<code>acervo:write</code>)</li>
+              <li>Validade: <strong>90 dias</strong> (ou 30d / 1 ano / Sem expiração)</li>
+            </ul>
+            <span class="mock-cta">Gerar chave e instrução</span>
+          </div>
+        `,
+      },
+      {
+        title: "2. Copiar instrução e conectar no Muse",
+        sub: "Chave entra no cofre hatch-authd",
+        html: `
+          <span class="badge b-acc" style="margin-bottom:12px;">No app do Meta Muse</span>
+          <div class="chat-bubble chat-user">Cria um conector para minha Bodega Literária usando https://bodegaliteraria.com/api/v1/openapi.json</div>
+          <div class="chat-bubble chat-agent">Encontrei as operações da <strong>Bodega Literária</strong> (acervo, Leitura, empréstimos, Devolução, Lixeira e metas). Insira sua Chave de agente no campo seguro abaixo:<br><span class="mock-cta">Inserir chave no cofre seguro</span></div>
+        `,
+      },
+      {
+        title: "3. Operação diária por conversa",
+        sub: "Sem precisar abrir o site",
+        html: `
+          <span class="badge b-ok" style="margin-bottom:12px;">Dia a dia pelo Muse</span>
+          <div class="chat-bubble chat-user">Comprei Duna hoje, terminei O Hobbit (nota 5) e emprestei Grande Sertão pro Lucas.</div>
+          <div class="chat-bubble chat-agent">Feito! Cadastrei <em>Duna</em> (<strong>Não lido</strong>, <strong>Em casa</strong>), atualizei <em>O Hobbit</em> para <strong>Lido (2026)</strong> e marquei <em>Grande Sertão</em> como <strong>Emprestado para Lucas</strong>.</div>
+        `,
+      },
+      {
+        title: "4. Remoção segura (Lixeira de 90 dias)",
+        sub: "Reversível pelo Muse ou pelo site",
+        html: `
+          <span class="badge b-warn" style="margin-bottom:12px;">Rede de segurança contra erro do agente</span>
+          <div class="chat-bubble chat-user">Cadastrei Duna errado, apaga esse livro.</div>
+          <div class="chat-bubble chat-agent">Movi <em>Duna</em> para a <strong>Lixeira</strong> da Bodega Literária. Ele já saiu da sua Estante e ficará guardado por 90 dias caso você queira restaurar.</div>
+        `,
+      },
+      {
+        title: "5. Transparência & Revogação",
+        sub: "Histórico completo filtrável em /configuracoes",
+        html: `
+          <span class="badge b-info" style="margin-bottom:12px;">Na Bodega · /configuracoes → Agentes</span>
+          <div class="preview-box" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div>
+                <strong>Meu Muse</strong> <span class="badge b-ok">Leitura e escrita</span>
+                <div style="font-size:12.5px; color:var(--mute); margin-top:3px;">Expira em 90 dias · 4 ações registradas no histórico</div>
+              </div>
+              <span class="badge b-danger" style="padding:6px 12px;">Revogar chave</span>
+            </div>
+          </div>
+        `,
+      },
+    ];
+
+    let jIdx = 0;
+    function renderJourney() {
+      const nav = document.getElementById("journeyNav");
+      nav.innerHTML = JOURNEY_STEPS.map(
+        (st, idx) => `
+        <button class="journey-step-btn ${idx === jIdx ? "active" : ""}" data-jidx="${idx}" type="button">
+          <div style="font-weight:700; font-size:13.5px;">${st.title}</div>
+          <div style="font-size:12px; color:var(--mute); margin-top:2px;">${st.sub}</div>
+        </button>
+      `
+      ).join("");
+      nav.querySelectorAll("[data-jidx]").forEach((b) => {
+        b.addEventListener("click", () => {
+          jIdx = Number(b.dataset.jidx);
+          renderJourney();
+        });
+      });
+      document.getElementById("journeyContent").innerHTML =
+        JOURNEY_STEPS[jIdx].html;
+      document.getElementById("stepCounter").textContent =
+        `Passo ${jIdx + 1} de ${JOURNEY_STEPS.length}`;
+      document.getElementById("prevStep").disabled = jIdx === 0;
+      document.getElementById("nextStep").disabled =
+        jIdx === JOURNEY_STEPS.length - 1;
+    }
+    document.getElementById("prevStep").addEventListener("click", () => {
+      if (jIdx > 0) {
+        jIdx--;
+        renderJourney();
+      }
+    });
+    document.getElementById("nextStep").addEventListener("click", () => {
+      if (jIdx < JOURNEY_STEPS.length - 1) {
+        jIdx++;
+        renderJourney();
+      }
+    });
+    renderJourney();
+
+    // Add Agent Simulator
+    const agentNameEl = document.getElementById("agentName");
+    const expiryEl = document.getElementById("expirySelect");
+    const expiryWarnEl = document.getElementById("expiryWarning");
+
+    const READ_ENDPOINTS = [
+      "GET  /api/v1/books            # Buscar, filtrar e paginar o acervo",
+      "GET  /api/v1/books/{id}       # Detalhes de um livro",
+      "GET  /api/v1/summary          # Indicadores do Painel, empréstimos e contagem",
+      "GET  /api/v1/goals/{year}     # Consultar meta anual de leitura",
+    ];
+    const WRITE_ENDPOINTS = [
+      "POST   /api/v1/books              # Cadastrar livro (só 'title' obrigatório + idempotência)",
+      "PATCH  /api/v1/books/{id}         # Editar metadados, Leitura, ano lido, notas, favorito, Doado",
+      "POST   /api/v1/books/{id}/loan    # Registrar empréstimo (Situação -> Emprestado)",
+      "DELETE /api/v1/books/{id}/loan    # Registrar Devolução (volta a Em casa, mantém Leitura)",
+      "DELETE /api/v1/books/{id}         # Enviar livro para a Lixeira (reversível por 90 dias)",
+      "POST   /api/v1/books/{id}/restore # Restaurar livro da Lixeira",
+      "PUT    /api/v1/goals/{year}       # Definir ou atualizar meta anual",
+    ];
+
+    function renderKeySimulator() {
+      const name = (agentNameEl.value || "Meu Muse").trim();
+      const perm = document.querySelector('input[name="perm"]:checked').value;
+      const exp = expiryEl.value;
+      const expLabels = {
+        "30d": "30 dias",
+        "90d": "90 dias",
+        "1y": "1 ano",
+        never: "Sem expiração",
+      };
+
+      document
+        .getElementById("cardRead")
+        .classList.toggle("active", perm === "acervo:read");
+      document
+        .getElementById("cardWrite")
+        .classList.toggle("active", perm === "acervo:write");
+      expiryWarnEl.style.display = exp === "never" ? "block" : "none";
+
+      document.getElementById("createdPreview").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong>${name.replace(/</g, "&lt;")}</strong>
+          <span class="badge ${perm === "acervo:write" ? "b-acc" : "b-ok"}">${perm === "acervo:write" ? "Leitura e escrita" : "Somente leitura"} · ${expLabels[exp]}</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--mute); margin:8px 0 4px;"><strong>Chave de agente (exibida uma única vez):</strong></p>
+        <pre style="margin-top:0;"><code>bdg_live_9f3a7c...e41b</code></pre>
+        <p style="font-size:12.5px; color:var(--mute); margin:10px 0 4px;"><strong>Frase pronta para colar no Muse:</strong></p>
+        <pre style="margin-top:0;"><code>Cria um conector para minha Bodega Literária usando https://bodegaliteraria.com/api/v1/openapi.json</code></pre>
+      `;
+
+      const lines =
+        perm === "acervo:write"
+          ? [
+              ...READ_ENDPOINTS,
+              "",
+              ...WRITE_ENDPOINTS,
+              "",
+              "# Bloqueado p/ agentes: esvaziar Lixeira, conta/senha, Google Sheets, foto IA, Estante Pública",
+            ]
+          : [
+              ...READ_ENDPOINTS,
+              "",
+              "# Bloqueado nesta Permissão: qualquer escrita, empréstimo, Lixeira ou alteração de meta",
+            ];
+      document.getElementById("endpointsPreview").textContent =
+        lines.join("\n");
+    }
+
+    agentNameEl.addEventListener("input", renderKeySimulator);
+    expiryEl.addEventListener("change", renderKeySimulator);
+    document
+      .querySelectorAll('input[name="perm"]')
+      .forEach((r) => r.addEventListener("change", renderKeySimulator));
+    renderKeySimulator();
+
+    // Audit log filter demo
+    const AUDIT_DATA = [
+      {
+        daysAgo: 0,
+        when: "Hoje, 14:18",
+        agent: "Meu Muse",
+        action: "lixeira.enviado",
+        label: "Lixeira",
+        summary: "Moveu 'Duna (edição duplicada)' para a Lixeira (90 dias).",
+      },
+      {
+        daysAgo: 1,
+        when: "Ontem, 21:05",
+        agent: "Meu Muse",
+        action: "leitura.atualizada",
+        label: "Leitura",
+        summary: "Atualizou 'O Hobbit' para Lido (2026) · Favorito.",
+      },
+      {
+        daysAgo: 4,
+        when: "Há 4 dias",
+        agent: "Muse Celular",
+        action: "emprestimo.registrado",
+        label: "Empréstimo",
+        summary: "Marcou 'Grande Sertão: Veredas' como Emprestado para Lucas.",
+      },
+      {
+        daysAgo: 12,
+        when: "Há 12 dias",
+        agent: "Meu Muse",
+        action: "livro.criado",
+        label: "Adicionado",
+        summary: "Cadastrou 'Duna' (Frank Herbert) · Não lido · Em casa.",
+      },
+      {
+        daysAgo: 26,
+        when: "Há 26 dias",
+        agent: "Meu Muse",
+        action: "emprestimo.registrado",
+        label: "Devolução",
+        summary:
+          "Registrou Devolução de 'A Hora da Estrela' (voltou a Em casa; Leitura mantida).",
+      },
+      {
+        daysAgo: 62,
+        when: "Há 62 dias",
+        agent: "Muse Celular",
+        action: "meta.atualizada",
+        label: "Meta anual",
+        summary: "Atualizou a meta de leitura de 2026 para 24 livros.",
+      },
+      {
+        daysAgo: 120,
+        when: "Há 120 dias",
+        agent: "Meu Muse",
+        action: "lixeira.enviado",
+        label: "Restaurado",
+        summary: "Restaurou 'Memórias Póstumas de Brás Cubas' da Lixeira.",
+      },
+    ];
+
+    function renderAudit() {
+      const a = document.getElementById("filterAction").value;
+      const ag = document.getElementById("filterAgent").value;
+      const p = document.getElementById("filterPeriod").value;
+
+      const filtered = AUDIT_DATA.filter((row) => {
+        if (a !== "all" && row.action !== a) {
+          return false;
+        }
+        if (ag !== "all" && row.agent !== ag) {
+          return false;
+        }
+        if (p !== "all" && row.daysAgo > Number(p)) {
+          return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById("auditBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--mute); text-align:center;">Nenhuma ação encontrada com esses filtros.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered
+        .map(
+          (r) => `
+        <tr>
+          <td style="white-space:nowrap; color:var(--mute);">${r.when}</td>
+          <td><strong>${r.agent}</strong></td>
+          <td><span class="badge b-info">${r.label}</span></td>
+          <td>${r.summary}</td>
+        </tr>
+      `
+        )
+        .join("");
+    }
+
+    ["filterAction", "filterAgent", "filterPeriod"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", renderAudit);
+    });
+    renderAudit();
+    </script>
+  </body>
+</html>

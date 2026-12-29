@@ -333,7 +333,6 @@ export function shelfChips(
   const inReading = books.filter((b) => matchesReading(b, reading));
   return {
     reading: [
-      { k: "todos", label: "Todos", dot: null, count: inSituation.length },
       ...READINGS.map((s) => ({
         k: s.k,
         label: s.plural,
@@ -347,15 +346,12 @@ export function shelfChips(
         count: inSituation.filter((b) => b.favorite).length,
       },
     ],
-    situation: [
-      { k: "todas", label: "Todas", dot: null, count: inReading.length },
-      ...SITUATIONS.map((s) => ({
-        k: s.k,
-        label: s.plural,
-        dot: s.dot,
-        count: inReading.filter((b) => b.situation === s.k).length,
-      })),
-    ],
+    situation: SITUATIONS.map((s) => ({
+      k: s.k,
+      label: s.plural,
+      dot: s.dot,
+      count: inReading.filter((b) => b.situation === s.k).length,
+    })),
   };
 }
 

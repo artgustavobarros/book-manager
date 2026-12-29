@@ -15,7 +15,9 @@ const LEGAL_PAGES = new Set(["/privacidade", "/termos"]);
 /** Caminhos que não exigem sessão (além dos excluídos pelo matcher). */
 export function isPublicPath(pathname: string): boolean {
   return (
-    LEGAL_PAGES.has(pathname.replace(/\/$/, "")) || PUBLIC_SHELF.test(pathname)
+    LEGAL_PAGES.has(pathname.replace(/\/$/, "")) ||
+    PUBLIC_SHELF.test(pathname) ||
+    pathname.startsWith("/.well-known/")
   );
 }
 

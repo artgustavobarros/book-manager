@@ -4,6 +4,7 @@ import { cn } from "cn";
 import Image from "next/image";
 
 import { Skeleton } from "@/components/ui/skeleton";
+import { ActionTooltip } from "@/components/ui/tooltip";
 import { useCoverImage } from "@/hooks/use-cover-image";
 import { coverColors, coverSrc } from "@/lib/domain/cover";
 import { initial } from "@/lib/domain/text";
@@ -32,45 +33,46 @@ export function MiniCover({
   const Comp = as;
 
   return (
-    <Comp
-      {...(as === "button"
-        ? {
-            type: "button" as const,
-            onClick,
-            "aria-label": title ?? book.title,
-          }
-        : {})}
-      className={cn(
-        "relative flex flex-none items-center justify-center overflow-hidden border-0 p-0 font-bold",
-        as === "button" && "cursor-pointer",
-        className
-      )}
-      style={{ background: coverBg, color: coverInk }}
-      title={title}
-    >
-      {initial(book.title)}
-      {showImage ? (
-        <>
-          <Image
-            alt=""
-            aria-hidden="true"
-            className={cn(
-              "object-cover transition-opacity duration-300",
-              loaded ? "opacity-100" : "opacity-0"
+    <ActionTooltip label={title}>
+      <Comp
+        {...(as === "button"
+          ? {
+              type: "button" as const,
+              onClick,
+              "aria-label": title ?? book.title,
+            }
+          : {})}
+        className={cn(
+          "relative flex flex-none items-center justify-center overflow-hidden border-0 p-0 font-bold",
+          as === "button" && "cursor-pointer",
+          className
+        )}
+        style={{ background: coverBg, color: coverInk }}
+      >
+        {initial(book.title)}
+        {showImage ? (
+          <>
+            <Image
+              alt=""
+              aria-hidden="true"
+              className={cn(
+                "object-cover transition-opacity duration-300",
+                loaded ? "opacity-100" : "opacity-0"
+              )}
+              fill
+              onError={onError}
+              onLoad={onLoad}
+              ref={imgRef}
+              sizes="56px"
+              src={src!}
+              unoptimized
+            />
+            {loaded ? null : (
+              <Skeleton className="absolute inset-0 size-full rounded-none" />
             )}
-            fill
-            onError={onError}
-            onLoad={onLoad}
-            ref={imgRef}
-            sizes="56px"
-            src={src!}
-            unoptimized
-          />
-          {loaded ? null : (
-            <Skeleton className="absolute inset-0 size-full rounded-none" />
-          )}
-        </>
-      ) : null}
-    </Comp>
+          </>
+        ) : null}
+      </Comp>
+    </ActionTooltip>
   );
 }

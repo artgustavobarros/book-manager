@@ -20,6 +20,7 @@ describe("proxy", () => {
     expect(isPublicPath("/estante")).toBe(false);
     expect(isPublicPath("/estante/")).toBe(false);
     expect(isPublicPath("/estante/ana/outra")).toBe(false);
+    expect(isPublicPath("/.well-known/poppy.json")).toBe(true);
   });
 
   it("deixa visitantes abrirem os documentos legais", () => {

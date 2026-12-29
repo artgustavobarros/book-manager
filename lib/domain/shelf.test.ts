@@ -237,9 +237,10 @@ describe("sortBooks", () => {
 });
 
 describe("chips", () => {
-  it("conta por Leitura e por Situação", () => {
+  it("conta por Leitura e por Situação sem chips de Todos/Todas", () => {
     const chips = shelfChips(books, { reading: "todos", situation: "todas" });
-    expect(chips.reading[0]).toMatchObject({ k: "todos", count: 30 });
+    expect(chips.reading.some((c) => c.k === "todos")).toBe(false);
+    expect(chips.situation.some((c) => c.k === "todas")).toBe(false);
     expect(chips.reading.find((c) => c.k === "lido")?.count).toBe(16);
     expect(chips.reading.at(-1)).toMatchObject({
       k: "fav",
@@ -247,7 +248,6 @@ describe("chips", () => {
       count: 0,
     });
     expect(chips.situation.map((c) => [c.k, c.count])).toEqual([
-      ["todas", 30],
       ["em-casa", 25],
       ["emprestado", 3],
       ["doado", 2],
@@ -265,9 +265,9 @@ describe("chips", () => {
       situation: "emprestado",
     });
     expect(chips.reading.find((c) => c.k === "lido")?.count).toBe(1);
-    expect(chips.reading[0].count).toBe(2);
+    expect(chips.reading.find((c) => c.k === "nao-lido")?.count).toBe(1);
     expect(chips.situation.find((c) => c.k === "em-casa")?.count).toBe(1);
-    expect(chips.situation[0].count).toBe(2);
+    expect(chips.situation.find((c) => c.k === "emprestado")?.count).toBe(1);
   });
 });
 

@@ -4,6 +4,7 @@ import { cn } from "cn";
 import { ShuffleIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { ActionTooltip } from "@/components/ui/tooltip";
 import { useBooks } from "@/hooks/use-books";
 import { readyToRead } from "@/lib/domain/surprise";
 
@@ -63,35 +64,40 @@ export function MobileFabs() {
       inert={hidden}
     >
       {canSurprise ? (
-        <button
-          aria-label="Me surpreenda"
-          className="flex size-12 items-center justify-center rounded-full border border-acc bg-card text-acc shadow-[0_4px_12px_rgba(27,26,23,.18)] transition-transform duration-100 active:scale-[.92]"
-          onClick={() => app.setSurpriseOpen(true)}
-          title="Me surpreenda"
-          type="button"
-        >
-          <ShuffleIcon aria-hidden="true" className="size-5" />
-        </button>
+        <ActionTooltip label="Me surpreenda" side="left">
+          <button
+            aria-label="Me surpreenda"
+            className="flex size-12 items-center justify-center rounded-full border border-acc bg-card text-acc shadow-[0_4px_12px_rgba(27,26,23,.18)] transition-transform duration-100 active:scale-[.92]"
+            onClick={() => app.setSurpriseOpen(true)}
+            type="button"
+          >
+            <ShuffleIcon aria-hidden="true" className="size-5" />
+          </button>
+        </ActionTooltip>
       ) : (
+        <ActionTooltip label="Nenhum livro não lido para sortear" side="left">
+          <span className="inline-flex">
+            <button
+              aria-label="Me surpreenda (indisponível)"
+              className="flex size-12 cursor-not-allowed items-center justify-center rounded-full border border-line2 bg-card text-ink opacity-50"
+              disabled
+              type="button"
+            >
+              <ShuffleIcon aria-hidden="true" className="size-5" />
+            </button>
+          </span>
+        </ActionTooltip>
+      )}
+      <ActionTooltip label="Registrar livro" side="left">
         <button
-          aria-label="Me surpreenda (indisponível)"
-          className="flex size-12 cursor-not-allowed items-center justify-center rounded-full border border-line2 bg-card text-ink opacity-50"
-          disabled
-          title="Nenhum livro não lido para sortear"
+          aria-label="Registrar livro"
+          className="flex size-14 items-center justify-center rounded-full border-0 bg-acc font-normal text-[28px] text-onacc leading-none shadow-[0_8px_20px_-6px_rgba(27,26,23,.5)] transition-[background-color,transform] duration-200 active:scale-[.92] active:bg-acc"
+          onClick={() => app.openEdit(null)}
           type="button"
         >
-          <ShuffleIcon aria-hidden="true" className="size-5" />
+          +
         </button>
-      )}
-      <button
-        aria-label="Registrar livro"
-        className="flex size-14 items-center justify-center rounded-full border-0 bg-acc font-normal text-[28px] text-onacc leading-none shadow-[0_8px_20px_-6px_rgba(27,26,23,.5)] transition-[background-color,transform] duration-200 active:scale-[.92] active:bg-acc"
-        onClick={() => app.openEdit(null)}
-        title="Registrar livro"
-        type="button"
-      >
-        +
-      </button>
+      </ActionTooltip>
     </div>
   );
 }

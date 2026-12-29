@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { appUrl } from "@/lib/app-url";
 import { SITE_DESCRIPTION, SITE_NAME, THEME_COLOR } from "@/lib/site";
 import { parseTheme, THEME_COOKIE, TZ_COOKIE } from "@/lib/theme";
@@ -60,7 +61,7 @@ export default async function RootLayout({
       <body>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: The script only writes the browser time zone to a cookie. */}
         <script dangerouslySetInnerHTML={{ __html: tzScript }} />
-        {children}
+        <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>
   );

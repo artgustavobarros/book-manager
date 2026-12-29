@@ -441,9 +441,9 @@ test.describe("layout mobile", () => {
     page,
   }) => {
     await page.goto("/estante");
-    const todos = page.getByRole("button", { name: /^Todos/ });
-    const strip = todos.locator("..");
-    const box = (await todos.boundingBox())!;
+    const firstChip = page.getByRole("button", { name: /^Não lidos/ });
+    const strip = firstChip.locator("..");
+    const box = (await firstChip.boundingBox())!;
     const y = box.y + box.height / 2;
     await page.mouse.move(box.x + 300, y);
     await page.mouse.down();
@@ -453,7 +453,7 @@ test.describe("layout mobile", () => {
     await expect
       .poll(() => strip.evaluate((el) => el.scrollLeft))
       .toBeGreaterThan(100);
-    await expect(todos).toHaveAttribute("aria-pressed", "true");
+    await expect(firstChip).toHaveAttribute("aria-pressed", "false");
     await expect(page).toHaveURL(/\/estante$/);
   });
 

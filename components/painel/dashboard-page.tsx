@@ -15,6 +15,7 @@ import {
   useCarousel,
 } from "@/components/ui/carousel";
 import { Modal, ModalClose } from "@/components/ui/dialog";
+import { ActionTooltip } from "@/components/ui/tooltip";
 import { useBooks } from "@/hooks/use-books";
 import { useShelfState } from "@/hooks/use-shelf-state";
 import { dashboard, type Pace } from "@/lib/domain/dashboard";
@@ -236,23 +237,27 @@ export function DashboardPage() {
               de {d.goal} livros lidos
             </span>
             <div className="ml-auto flex items-center gap-1 rounded-lg border border-line2 p-1">
-              <IconButton
-                aria-label="Diminuir meta"
-                className="size-7 rounded-md text-base text-ink"
-                onClick={() => app.changeGoal(-1)}
-              >
-                −
-              </IconButton>
+              <ActionTooltip label="Diminuir meta">
+                <IconButton
+                  aria-label="Diminuir meta"
+                  className="size-7 rounded-md text-base text-ink"
+                  onClick={() => app.changeGoal(-1)}
+                >
+                  −
+                </IconButton>
+              </ActionTooltip>
               <span className="px-2 font-semibold text-mute text-xs">
                 Meta: {d.goal}
               </span>
-              <IconButton
-                aria-label="Aumentar meta"
-                className="size-7 rounded-md text-base text-ink"
-                onClick={() => app.changeGoal(1)}
-              >
-                +
-              </IconButton>
+              <ActionTooltip label="Aumentar meta">
+                <IconButton
+                  aria-label="Aumentar meta"
+                  className="size-7 rounded-md text-base text-ink"
+                  onClick={() => app.changeGoal(1)}
+                >
+                  +
+                </IconButton>
+              </ActionTooltip>
             </div>
           </div>
           <div className="flex flex-col gap-2">
@@ -261,11 +266,12 @@ export function DashboardPage() {
                 className="absolute inset-y-0 left-0 rounded-full bg-acc transition-[width] duration-700 ease-emphasized"
                 style={{ width: d.goalPct }}
               />
-              <div
-                className="absolute -top-1 -bottom-1 w-0.5 rounded-[2px] bg-ink"
-                style={{ left: d.expectedPct }}
-                title="Esperado até hoje"
-              />
+              <ActionTooltip label="Esperado até hoje">
+                <div
+                  className="absolute -top-1 -bottom-1 w-0.5 rounded-[2px] bg-ink"
+                  style={{ left: d.expectedPct }}
+                />
+              </ActionTooltip>
             </div>
             <div className="flex flex-wrap justify-between gap-3 text-mute text-xs">
               <span>{d.goalLine}</span>
@@ -287,18 +293,19 @@ export function DashboardPage() {
                       onClick={() => app.openView(b.id)}
                       title={b.title}
                     />
-                    <button
-                      aria-label={`Desfazer leitura de ${b.title}`}
-                      className="absolute -top-1 -right-1 z-10 flex size-5 items-center justify-center rounded-full border border-line2 bg-card text-[10px] text-mute opacity-0 shadow transition-opacity hover:border-ink hover:text-ink group-focus-within/item:opacity-100 group-hover/item:opacity-100"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        app.undoRead(b);
-                      }}
-                      title="Desfazer marcação de lido"
-                      type="button"
-                    >
-                      ✕
-                    </button>
+                    <ActionTooltip label="Desfazer marcação de lido">
+                      <button
+                        aria-label={`Desfazer leitura de ${b.title}`}
+                        className="absolute -top-1 -right-1 z-10 flex size-5 items-center justify-center rounded-full border border-line2 bg-card text-[10px] text-mute opacity-0 shadow transition-opacity hover:border-ink hover:text-ink group-focus-within/item:opacity-100 group-hover/item:opacity-100"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          app.undoRead(b);
+                        }}
+                        type="button"
+                      >
+                        ✕
+                      </button>
+                    </ActionTooltip>
                   </div>
                 ))}
               </div>
@@ -406,17 +413,18 @@ export function DashboardPage() {
                     </span>
                   </button>
                   {b.reading === "nao-lido" ? (
-                    <ActionButton
-                      aria-label={`Começar a ler ${b.title}`}
-                      className="h-7 rounded-md px-2"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        app.startReading(b);
-                      }}
-                      title="Começar a ler"
-                    >
-                      Ler
-                    </ActionButton>
+                    <ActionTooltip label="Começar a ler">
+                      <ActionButton
+                        aria-label={`Começar a ler ${b.title}`}
+                        className="h-7 rounded-md px-2"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          app.startReading(b);
+                        }}
+                      >
+                        Ler
+                      </ActionButton>
+                    </ActionTooltip>
                   ) : (
                     <span className="flex-none text-mute text-xs tabular-nums">
                       {fmtDate(b.acquiredOn)}

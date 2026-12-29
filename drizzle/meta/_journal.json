@@ -36,6 +36,13 @@
       "when": 1792639300964,
       "tag": "0004_leitura_e_situacao",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798566581537,
+      "tag": "0005_agent_access_and_trash",
+      "breakpoints": true
     }
   ]
 }
