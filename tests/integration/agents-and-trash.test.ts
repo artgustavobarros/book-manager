@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import * as poppyRoute from "@/app/.well-known/poppy.json/route";
 import * as agentAuditRoute from "@/app/api/agents/audit/route";
 import * as agentKeyByIdRoute from "@/app/api/agents/keys/[id]/route";
@@ -26,10 +26,15 @@ import {
   user,
 } from "@/lib/db/schema";
 import { purgeExpiredTrash } from "@/lib/services/books";
+import { findBookCover } from "@/lib/services/cover-lookup";
 import { listPublicBooks, setPublished } from "@/lib/services/public-shelf";
 
 import { setupTestDb } from "../support/db";
 import { createUserSession, ctx, req } from "../support/session";
+
+vi.mock("@/lib/services/cover-lookup", () => ({
+  findBookCover: vi.fn().mockResolvedValue(null),
+}));
 
 let ana: Awaited<ReturnType<typeof createUserSession>>;
 let bia: Awaited<ReturnType<typeof createUserSession>>;
@@ -61,6 +66,8 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
+  vi.mocked(findBookCover).mockReset();
+  vi.mocked(findBookCover).mockResolvedValue(null);
   await db.delete(rateLimit);
   await db.delete(agentAuditLog);
   await db.delete(agentKeys);
@@ -507,5 +514,78 @@ describe("REST API v1 pró-Muse, histórico de auditoria e descoberta pública",
     expect(
       publicAgentOrigin("production", "https://bodegaliteraria.com/")
     ).toBe("https://bodegaliteraria.com");
+  });
+
+  it("busca capa automaticamente ao cadastrar livro via agente e respeita coverUrl explícito", async () => {
+    const keyRes = await agentKeysRoute.POST(
+      req("/api/agents/keys", {
+        method: "POST",
+        cookie: ana.cookie,
+        json: {
+          name: "Muse Capas",
+          permission: "acervo:write",
+          expiry: "never",
+        },
+      }),
+      ctx()
+    );
+    expect(keyRes.status).toBe(201);
+    const { key: writeKey } = await body<{ key: string }>(keyRes);
+
+    // 1. Sem coverUrl: busca nos catálogos e devolve book.coverUrl preenchido
+    vi.mocked(findBookCover).mockResolvedValueOnce(
+      "https://is1-ssl.mzstatic.com/image/thumb/torto-arado/600x600bb.jpg"
+    );
+    const autoRes = await v1BooksRoute.POST(
+      bearerReq("/api/v1/books", writeKey, {
+        method: "POST",
+        body: { title: "Torto Arado", author: "Itamar Vieira Junior" },
+      }),
+      ctx()
+    );
+    expect(autoRes.status).toBe(201);
+    const autoCreated = await body(autoRes);
+    expect(autoCreated.book.coverUrl).toBe(
+      "https://is1-ssl.mzstatic.com/image/thumb/torto-arado/600x600bb.jpg"
+    );
+    expect(autoCreated.book.coverCheckedAt).toBeTruthy();
+    expect(findBookCover).toHaveBeenCalledWith({
+      title: "Torto Arado",
+      author: "Itamar Vieira Junior",
+    });
+
+    // 2. Com coverUrl explícito: preserva o valor enviado e não consulta os catálogos
+    vi.mocked(findBookCover).mockClear();
+    const explicitRes = await v1BooksRoute.POST(
+      bearerReq("/api/v1/books", writeKey, {
+        method: "POST",
+        body: {
+          title: "Dom Casmurro",
+          author: "Machado de Assis",
+          coverUrl: "https://exemplo.com/minha-capa.jpg",
+        },
+      }),
+      ctx()
+    );
+    expect(explicitRes.status).toBe(201);
+    const explicitCreated = await body(explicitRes);
+    expect(explicitCreated.book.coverUrl).toBe(
+      "https://exemplo.com/minha-capa.jpg"
+    );
+    expect(findBookCover).not.toHaveBeenCalled();
+
+    // 3. Quando os catálogos não encontram capa, cadastra mesmo assim sem marcar coverCheckedAt
+    vi.mocked(findBookCover).mockResolvedValueOnce(null);
+    const missRes = await v1BooksRoute.POST(
+      bearerReq("/api/v1/books", writeKey, {
+        method: "POST",
+        body: { title: "Livro Sem Capa Conhecida" },
+      }),
+      ctx()
+    );
+    expect(missRes.status).toBe(201);
+    const missCreated = await body(missRes);
+    expect(missCreated.book.coverUrl).toBeNull();
+    expect(missCreated.book.coverCheckedAt).toBeNull();
   });
 });

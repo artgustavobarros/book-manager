@@ -13,7 +13,7 @@ test.describe("Agentes, histórico e Lixeira de 90 dias", () => {
 
     // Cria Chave de agente com Leitura e escrita
     await page.getByLabel("Nome do agente").fill("Muse E2E");
-    await page.getByRole("button", { name: "Criar Chave de agente" }).click();
+    await page.getByRole("button", { name: "Criar Chave de Acesso" }).click();
 
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();

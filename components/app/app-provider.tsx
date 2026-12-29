@@ -20,6 +20,7 @@ import {
   configureBookMutationDefaults,
   useBookActions,
 } from "@/hooks/use-books";
+import { useSyncStamp } from "@/hooks/use-sync-stamp";
 import { api } from "@/lib/client/api";
 import {
   createOfflinePersister,
@@ -162,6 +163,7 @@ function AppState({
 }) {
   const qc = useQueryClient();
   const actions = useBookActions();
+  useSyncStamp(initial.year);
   const [user, setUserState] = useState(initial.user);
   const setUser = useCallback(
     (patch: Partial<AppUser>) => setUserState((u) => ({ ...u, ...patch })),
