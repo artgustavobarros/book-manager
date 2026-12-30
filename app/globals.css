@@ -112,6 +112,7 @@
   --animate-acv-in: acv-in 0.5s var(--ease-emphasized) both;
   --animate-acv-fade: acv-fade 0.2s ease both;
   --animate-acv-rise: acv-rise 0.3s var(--ease-emphasized) both;
+  --animate-acv-sheet: acv-sheet 0.3s var(--ease-emphasized) both;
   --animate-acv-toast: acv-toast 0.3s var(--ease-emphasized) both;
   --animate-acv-toast-in: acv-toast-in 320ms var(--ease-emphasized) both;
   --animate-acv-dot: acv-dot 1s infinite ease-in-out;

@@ -89,7 +89,7 @@ export function BookConfirmModal({
       title={
         hasCandidates ? "É algum destes livros?" : "Nenhum livro encontrado"
       }
-      veilClassName="z-40 max-[640px]:items-center max-[640px]:p-2"
+      veilClassName="z-40"
     >
       {data ? (
         <div className="flex flex-col gap-4 p-5 max-[640px]:p-4">
