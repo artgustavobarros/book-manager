@@ -47,7 +47,7 @@ function useHideOnScroll() {
 export function MobileFabs() {
   const app = useApp();
   const books = useBooks();
-  // Com um toast na tela os botões ficam visíveis: o toast se alinha ao lado deles.
+  // Com um toast na tela os botões ficam visíveis.
   const toastVisible = useToastVisible();
   const hidden = useHideOnScroll() && !toastVisible;
   const canSurprise = books.some(readyToRead);

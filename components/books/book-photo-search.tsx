@@ -416,7 +416,7 @@ export function BookPhotoSearch({
         }}
         open={scannerOpen}
         title="Escanear livro"
-        veilClassName="z-40 max-[640px]:items-center max-[640px]:p-2"
+        veilClassName="z-40"
       >
         <div className="flex flex-col gap-3.5 p-5 max-[640px]:p-4">
           <div className="flex items-center justify-between gap-3">

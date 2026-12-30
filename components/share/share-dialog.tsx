@@ -452,7 +452,7 @@ export function ShareDialog() {
       onOpenChange={(o) => !o && app.closeShare()}
       open={!!app.shareScope}
       title="Compartilhar"
-      veilClassName="z-[35] py-[60px] max-[640px]:px-3 max-[640px]:py-4"
+      veilClassName="z-[35] py-[60px]"
     >
       {app.shareScope ? <ShareBody /> : null}
     </Modal>

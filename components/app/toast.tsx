@@ -1,9 +1,10 @@
 "use client";
 
 import { cn } from "cn";
-import { type CSSProperties, useEffect } from "react";
+import { type CSSProperties, useEffect, useSyncExternalStore } from "react";
 import { toast as sonnerToast, useSonner } from "sonner";
 
+import { NARROW_QUERY } from "@/components/ui/carousel";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 
 /**
@@ -92,6 +93,12 @@ const ICONS = {
   close: <span aria-hidden="true">✕</span>,
 };
 
+function subscribeNarrow(onChange: () => void) {
+  const query = window.matchMedia(NARROW_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
 export function Toaster({
   pendingVerification: pending,
 }: {
@@ -100,15 +107,20 @@ export function Toaster({
   useEffect(() => {
     pendingVerification = pending;
   }, [pending]);
+  const narrow = useSyncExternalStore(
+    subscribeNarrow,
+    () => window.matchMedia(NARROW_QUERY).matches,
+    () => false
+  );
   return (
     <SonnerToaster
       closeButton
       containerAriaLabel="Notificações"
       icons={ICONS}
-      // Desktop: centralizado. Até 600px: à esquerda da coluna de botões flutuantes.
-      mobileOffset={{ bottom: 16, left: 16, right: 88 }}
-      offset={{ bottom: 28 }}
-      position="bottom-center"
+      // Sempre centralizado: embaixo no desktop, no topo no mobile.
+      mobileOffset={{ top: 16, left: 16, right: 16 }}
+      offset={{ top: 16, bottom: 28 }}
+      position={narrow ? "top-center" : "bottom-center"}
       style={{ "--width": "min(440px, calc(100vw - 40px))" } as CSSProperties}
       toastOptions={{
         unstyled: true,
